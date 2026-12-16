@@ -1,6 +1,6 @@
 ---
 name: define-scenarios
-description: Walks edge-case and validation paths over defined ontology concepts to generate concrete Given/When/Then scenario tables as input for tests and verification. Use after concepts are defined when exploring business edge cases, failure paths, or preparing test scenarios from an ontology.
+description: "Walks edge-case and validation paths over defined ontology concepts to generate concrete Given/When/Then scenario tables as input for tests and verification. Use after concepts are defined when exploring business edge cases, failure paths, or preparing test cases from an ontology. Skip when concepts are not defined yet (use define-concepts) or when only checking concept clarity (use review-concepts)."
 license: MIT
 ---
 

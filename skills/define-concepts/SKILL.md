@@ -1,6 +1,6 @@
 ---
 name: define-concepts
-description: Builds a concise, unambiguous knowledge base of concepts, with one Markdown file per concept, through a short guided interview that tracks what is done and what is open. Use when defining or changing a domain, turning a need or existing tables into concepts, explaining a framework, library, or abstraction as concepts, creating an ontology, or resuming one.
+description: "Builds a concise, unambiguous lightweight ontology in Markdown (one file per concept) through a short guided interview that tracks progress. Use when defining or changing a domain, turning a need or existing tables into concepts, explaining a framework or abstraction as concepts, or resuming concept work. Skip when only reviewing existing concepts (use review-concepts) or generating test scenarios (use define-scenarios)."
 license: MIT
 ---
 

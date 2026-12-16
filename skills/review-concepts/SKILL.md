@@ -1,6 +1,6 @@
 ---
 name: review-concepts
-description: Independently reviews a lightweight ontology subject folder against eight fixed clarity and consistency criteria, using another agent or model if the user wants, or a fresh clean-context subagent. Use when reviewing an ontology for ambiguity, contradictions, or gaps, or as the review step after defining or changing concepts.
+description: "Independently reviews a lightweight ontology subject folder against eight fixed clarity, thin-layer, and consistency criteria using another agent/model or a clean-context subagent. Use when checking an existing ontology for ambiguity, bloat, contradictions, or gaps, or as the review step after editing concepts. Skip when creating concepts from scratch (use define-concepts) or deriving test scenarios (use define-scenarios)."
 license: MIT
 ---
 
