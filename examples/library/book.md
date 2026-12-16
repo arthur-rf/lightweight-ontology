@@ -1,14 +1,9 @@
 # Book
 
-**Status:** done
+**Status:** active
 
-A published work in the library's catalog. It is not the physical object on the
-shelf, which is a [Copy](copy.md).
-
-## Properties
-
-- **title**: the name of the work
-- **author**: who wrote it
+A published work in the library's catalog, not the physical item on the shelf, which is a
+[Copy](copy.md).
 
 ## Relations
 

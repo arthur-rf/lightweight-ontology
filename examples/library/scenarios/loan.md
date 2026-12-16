@@ -2,22 +2,22 @@
 
 # Loan scenarios
 
-**Status:** done
+**Status:** active
 
-| Given | When | Then |
-| --- | --- | --- |
-| a member with four `active` loans, none overdue, and an `available` copy | the member borrows the copy on 1 March | the loan is `active`, its due date is 15 March, and the copy is `borrowed` |
-| a member with five `active` loans | the member borrows another copy | refused; the copy stays `available` |
-| a member with one overdue loan | the member borrows another copy | refused; the copy stays `available` |
-| a member with an `active` loan for one copy of a book | the member borrows another copy of the same book | open |
-| an `active` loan never renewed, with its due date today, 15 March | the member renews it | the due date is 29 March |
-| an `active` loan already renewed once | the member renews it | refused; the due date does not change |
-| an `active` loan with due date 15 March | the member renews it on 16 March | refused; the loan stays overdue |
-| an overdue loan | the member returns the copy | the loan is `returned`, the copy is `available`, and this loan no longer stops the member from borrowing |
-| an `active` loan | someone other than the member brings the copy back | open |
-| an overdue loan | the member reports the copy as lost | the loan and the copy are `lost`, and this loan no longer stops the member from borrowing |
-| a `returned` loan | the member renews it | refused; nothing changes |
-| a `returned` loan | the member returns it again | refused; nothing changes |
-| a `returned` loan | the member reports it as lost | refused; nothing changes |
-| a `lost` loan | the member finds the copy and returns it | refused; the loan and the copy stay `lost` |
-| an `available` copy | borrowing fails after the loan starts and before the copy is `borrowed` | open |
+| Ref | Given | When | Then |
+| --- | --- | --- | --- |
+| loan:A1, loan:R1, loan:lifecycle, copy:lifecycle | a member with four `active` loans, none overdue, and an `available` copy of another book | the member borrows the copy on 1 March | the loan is `active`, its due date is 15 March, and the copy is `borrowed` |
+| loan:A1 | a member with five `active` loans, none overdue, and an `available` copy of another book | the member borrows the copy | refused; the copy stays `available` |
+| loan:A1, loan:R2 | a member with one overdue loan, and an `available` copy of another book | the member borrows the copy | refused; the copy stays `available` |
+| loan:A1, loan:R3 | a member with four `active` loans, none overdue, and two `available` copies of two other books | the member borrows both at the same time | one new loan is `active`; the other request is refused and its copy stays `available` |
+| loan:A1, loan:R4 | a member with no loans, and an `available` copy | borrowing fails halfway | there is no loan and the copy stays `available` |
+| open | a member with one `active` loan, not overdue, and another `available` copy of the same book | the member borrows that copy | open |
+| loan:A2, loan:R2 | an `active` loan not renewed, with due date 15 March | its member renews it on 15 March | the due date is 29 March and `renewed` is `yes` |
+| loan:A2, loan:R2 | an `active` loan not renewed, with due date 15 March | its member renews it on 16 March | refused; the loan stays overdue |
+| loan:A2 | an `active` loan already renewed, not overdue | its member renews it | refused; the due date does not change |
+| loan:A2 | an `active` loan not renewed, not overdue | another member renews it | refused; the due date does not change |
+| loan:A3, copy:lifecycle | an overdue loan | someone other than its member brings the copy back | the loan is `returned` and the copy is `available` |
+| loan:A3 | a `returned` loan whose copy is now `borrowed` under a newer loan | the older loan is returned again | refused; the copy stays `borrowed` and the newer loan stays `active` |
+| loan:A4, copy:lifecycle | an overdue loan | its member reports it as lost | the loan and the copy are `lost` |
+| loan:A4 | an `active` loan | another member reports it as lost | refused; the loan stays `active` |
+| loan:A3, loan:lifecycle | a `lost` loan | its member brings the copy back | refused; the loan and the copy stay `lost` |

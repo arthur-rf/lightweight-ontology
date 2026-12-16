@@ -1,10 +1,23 @@
 # Examples
 
-These are **two independent examples** created with `define-concepts`. They are not part of the same project—they exist to show that the same lightweight format works for different kinds of subjects:
+Two independent examples. Many products need both kinds: the business rules, and the code
+concepts strong enough to support them.
 
 | Example | Kind | Covers |
 | --- | --- | --- |
-| [`library/`](library/README.md) | Business / application domain (book lending) | Rules decided for a book-lending system: borrowing, due dates, renewals, returns, and loss, plus [`scenarios/`](library/scenarios/README.md) produced with `define-scenarios`. |
-| [`ef-core/`](ef-core/README.md) | Technical framework & abstractions | Existing EF Core 10 concepts and rules documented from official sources (`DbContext`, `Entity`, `Change tracker`, `Query`, `Database provider`, `Migration`). |
+| [`library/`](library/README.md) | Business domain | Borrowing books, with [`scenarios/`](library/scenarios/README.md) from `define-scenarios`. |
+| [`file-storage/`](file-storage/README.md) | Framework and infrastructure | One contract with interchangeable drivers, as in a database or storage abstraction. |
 
-In a real project, `ontology/README.md` follows [the index template](../skills/define-concepts/assets/index.md) to explain how to navigate and use that project's own subjects.
+In a real project, `ontology/README.md` follows
+[the index template](../skills/define-concepts/assets/index.md).
+
+## When a rule changes
+
+To change the limit of five loans, first list what depends on that rule:
+
+```bash
+python3 skills/review-concepts/scripts/check_ontology.py examples --impact loan:A1
+```
+
+Code and tests can carry the rule's ID, as in `// ontology: loan:A1`. Add `--code <dir>` to
+list them too.

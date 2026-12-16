@@ -1,91 +1,86 @@
 ---
 name: define-scenarios
-description: "Walks edge-case and validation paths over defined ontology concepts to generate concrete Given/When/Then scenario tables as input for tests and verification. Use after concepts are defined when exploring business edge cases, failure paths, or preparing test cases from an ontology. Skip when concepts are not defined yet (use define-concepts) or when only checking concept clarity (use review-concepts)."
+description: "Walks edge-case and validation paths over defined ontology concepts to generate concrete 4-column (Ref | Given | When | Then) scenario tables linked to rule IDs. Use after concepts are active when exploring edge cases, failure paths, or preparing test inputs. Skip when concepts are not defined yet (use define-concepts), when reviewing clarity (use review-concepts), or when auditing code diffs (use check-drift)."
 license: MIT
 ---
 
 # Define scenarios
 
-Turn a subject's concepts (`ontology/<subject>/`) into concrete, test-ready `Given | When | Then`
-scenarios by walking the user through the paths that rules can hide or leave unsettled.
-A path without an answer is still a result: it is recorded as `open` so tests and
-decisions do not miss it.
+Turn a subject's concepts (`ontology/<subject>/`) into concrete, test-ready
+`Ref | Given | When | Then` scenarios linked to stable rule IDs (`[R#]`, `[A#]`, or
+`lifecycle`). A path without an answer is still a result: it is recorded as `open` so
+tests and decisions do not miss it.
 
 Write scenarios under `ontology/<subject>/scenarios/`:
 
 - one `README.md`, following [the scenarios index template](assets/scenarios-index.md);
-- one `<concept>.md` per concept that has actions, rules, or a life cycle, following
+- one `<concept>.md` per concept that has **rules, actions, or a life cycle**, following
   [the scenario template](assets/scenario.md).
+
+Link `scenarios/README.md` from the subject's map, so that readers find it.
 
 ## 1. Read the concepts first
 
-Read `ontology/<subject>/README.md` and every concept file in that subject. Also read any
-existing `scenarios/` files to resume from what is pending.
+Read `ontology/<subject>/README.md`, every concept file in that subject, and any existing
+`scenarios/` files to resume from what is pending.
 
-- Focus on concepts with actions, rules, or a life cycle. List passive concepts (with no
-  behavior of their own) under `Skipped concepts` in `scenarios/README.md`.
-- If a concept is still `draft` or `missing`, warn the user and suggest completing it with
-  [define-concepts](../define-concepts/SKILL.md) first, or proceed only on `done` concepts.
-- Derive the scenarios already settled by existing rules and actions without re-asking
-  what is already written in the concept files.
+- Cover every concept that has **rules** (including static rules like uniqueness),
+  **actions**, or a **life cycle**. List only truly passive concepts under
+  `Skipped concepts` in `scenarios/README.md`.
+- If a concept is still `draft` or `missing`, warn the user and suggest finishing it with
+  [define-concepts](../define-concepts/SKILL.md) first, or proceed only on `active` concepts.
+- Derive scenarios already settled by existing rules and actions without re-asking what is
+  already written.
 
 ## 2. Walk the paths, one concept at a time
 
 Probe the cases that expose ambiguity or become critical test cases:
 
-- **Expected:** the normal path, from start to end.
-- **Refused:** each action attempted in a status or condition that forbids it.
-- **Incomplete or invalid state:** missing required relations or half-created records
-  (for example, an order without items or payment).
-- **Repeated or simultaneous:** the same event twice, or two actors acting at once.
+- **Expected:** normal path from start to end, plus static rule enforcement.
+- **Refused:** each action attempted when a precondition or invariant forbids it.
+- **Incomplete or invalid state:** missing required relations or half-created records.
+- **Repeated or simultaneous:** the same event twice, or concurrent requests hitting both
+  resource locks and per-user limits.
 - **Late or out of order:** an event arriving after expiration, deadline, or status change.
 - **At the limit:** zero, one, the maximum, or the exact boundary date or time.
 - **Halfway failure:** a failure mid-operation and its effect on related concepts.
 
-Each round, update the files and `scenarios/README.md`, show progress, and ask at most
-five concrete questions about unsettled paths—worst consequences first (money, data loss,
-or inconsistent state):
+Each round, update the scenario files and `scenarios/README.md`, show progress, and ask at
+most five concrete questions about unsettled paths—worst consequences first (money, data
+loss, perverse incentives, or inconsistent state).
 
-```text
-**Progress: 1 of 2 concepts done**
-- [x] Copy (6 scenarios, 2 open)
-- [ ] Loan (now): checking late and halfway paths
-
-**Q1. A payment is confirmed after the charge expired. What happens?**
-Recommended: refuse it and keep the charge `expired`, or record a refund flow.
-```
-
-- Recommend an answer the user can accept with `"yes"`.
-- If the user does not know, write `open` in the `Then` column and move on. Never invent a
-  rule.
-- Skip paths that cannot happen, fall under `Out of scope`, or test the exact same rule
-  with the same outcome as an existing row.
-- For an existing system or library, look the behavior up in code or official docs instead
-  of guessing from memory.
+- Present two short options with tradeoffs for business policies; if the user does not
+  know, write `open` in both `Ref` (or the tested rule ID if known) and `Then`, and move on.
+- Skip paths that fall under `Out of scope` or duplicate an existing row testing the exact
+  same rule and outcome.
+- For an existing system, look up behavior in code or official docs instead of guessing.
 
 ## 3. Keep concepts and scenarios aligned
 
-- If an answer reveals a new rule or contradicts a concept file, propose updating the
-  concept file. Whenever concepts change, run
-  [review-concepts](../review-concepts/SKILL.md) on the subject afterward.
-- Include existing `Open questions` from the concept files as `open` scenario rows when
-  they represent testable paths.
+- Every `Ref` must be `<concept>:<ID>`, `<concept>:lifecycle`, or `open`.
+- If an answer reveals a new rule or contradicts a concept, propose updating the concept. If
+  the user **declines** updating the concept, keep the scenario `open` with a note—never
+  leave a scenario contradicting an `active` concept.
+- Whenever a concept rule changes or reverts to `draft`, run
+  [check_ontology.py](../review-concepts/scripts/check_ontology.py) with
+  `ontology/<subject>/ --impact <id>` to list affected scenarios, and run [review-concepts](../review-concepts/SKILL.md) after edits.
 
 ## 4. Close and summarize
 
-Show a brief summary of the concept's scenarios (how many settled, how many `open`) and
-ask the user to close it before setting `Status: done`. A done file may keep `open` rows
-the user chose to leave undecided.
-
-Finish with total scenarios (`ready` vs `open`), any concept rules updated, and note that
-the tables can be handed directly to test writing or verification skills.
+Show a brief summary (ready vs `open` rows) and ask to close one concept—or a batch—before
+setting `Status: active`. Run
+[check_ontology.py](../review-concepts/scripts/check_ontology.py) on the subject to confirm
+that all `Ref`s and counts match.
 
 ## Writing
 
-- Keep the template's order and headings (`Given`, `When`, `Then`, `Status`, `draft`,
-  `done`, `open`) in English; write scenario text in the project's language.
-- **Concrete:** use specific states, counts, or dates (`four active loans`, `15 March`),
-  not vague words (`valid`, `some`, `usually`).
-- **One event per row:** each `When` is a single action or event.
-- **Observable:** `Then` states what a test can check, including refusals, unchanged state,
-  and effects on related concepts.
+- **Thin:** the fewest rows that cover each rule, limit, and refusal. A row that repeats the
+  rule and the outcome of another stays out.
+- Keep headings and statuses (`Ref`, `Given`, `When`, `Then`, `Status`, `draft`, `active`,
+  `open`) in English; write scenario text in the project's language.
+- **Complete preconditions:** every state or eligibility condition that `Then` depends on
+  must appear explicitly in `Given`.
+- **One event per row:** each `When` is a single action or explicit concurrent pair of
+  requests (naming the order or simultaneous trigger).
+- **Observable:** `Then` states what a test can assert, including unchanged state and
+  effects on related concepts.

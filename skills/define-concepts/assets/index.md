@@ -10,10 +10,13 @@ Lightweight knowledge base in Markdown: one short file per concept, linked by re
 
 ## How to use
 
-- **`done` vs. `draft`:** treat `done` concepts as confirmed truth; treat `draft` concepts as unconfirmed.
+- **`active` vs. `draft`:** treat `active` concepts as the current agreed rules (except items under `Open questions`); treat `draft` concepts as unconfirmed. When behavior may have drifted, verify against the code or `Source`.
+- **Reading vs. editing:** when answering a question, read selectively (index, map, needed concepts, and links). When authoring or changing rules, read the whole subject folder to avoid contradictions.
+- **Bounded context:** each subject folder defines its own vocabulary (`One term, one meaning` applies within a subject; cross-subject links qualify the subject).
 - **Do not guess:** if an answer falls under `Open questions`, `missing`, `Out of scope`, or is not in the files, say so instead of inferring it.
-- **One fact, one place:** follow links in `Relations` or inline references when a rule depends on another concept.
-- **Keep it current:** when a rule changes or an open question is resolved, update both the concept file and its subject map (`README.md`).
+- **Scenarios and impact:** if a subject has `scenarios/`, its rows reference concept rule IDs (`[R#]`, `[A#]`) for tests and impact checks.
+- **Keep it current:** when a rule changes, update its concept, the subject map, and the scenarios that reference it. When code changes, check that it still follows the rules here.
+- **Keep it thin:** add only what a question in the map needs.
 
 ## Subjects
 

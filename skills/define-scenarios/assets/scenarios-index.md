@@ -6,9 +6,9 @@ Test-ready scenarios derived from the concepts in this subject.
 
 | Concept | Status | Scenarios | Open |
 | --- | --- | --- | --- |
-| [Concept name](concept-name.md) | done | 8 | 1 |
+| [Concept name](concept-name.md) | active | 8 | 1 |
 | [Other concept](other-concept.md) | draft | 3 | 2 |
 
 ## Skipped concepts
 
-- **Passive concept**: no actions, rules, or life cycle of its own.
+- **Passive concept**: catalog metadata only; no rules, actions, or life cycle of its own.

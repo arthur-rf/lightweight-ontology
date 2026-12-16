@@ -1,12 +1,12 @@
 {
   "name": "lightweight-ontology",
-  "description": "Composable skills to build, review, and derive test scenarios from a lightweight Markdown ontology.",
+  "description": "Composable skills and deterministic checks to build, review, derive scenarios from, and detect drift against a lightweight Markdown ontology.",
   "owner": { "name": "arthur-rf" },
   "plugins": [
     {
       "name": "ontology",
       "source": "./",
-      "description": "Composable skills to build, review, and derive test scenarios from a lightweight Markdown ontology."
+      "description": "Composable skills and deterministic checks to build, review, derive scenarios from, and detect drift against a lightweight Markdown ontology."
     }
   ]
 }

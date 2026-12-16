@@ -1,6 +1,6 @@
 # Copy
 
-**Status:** done
+**Status:** active
 
 One physical item of a [Book](book.md), which the library lends to members.
 
@@ -8,7 +8,6 @@ One physical item of a [Book](book.md), which the library lends to members.
 
 ## Properties
 
-- **number**: identifies the copy
 - **status**: `available`, `borrowed`, or `lost`
 
 ## Relations
@@ -20,10 +19,5 @@ One physical item of a [Book](book.md), which the library lends to members.
 
 - A copy starts as `available`.
 - `available` changes to `borrowed` when a loan starts.
-- `borrowed` changes to `available` when it is returned.
-- `borrowed` changes to `lost` when it is reported as lost. `lost` is final.
-
-## Open questions
-
-- Is the number unique across the whole library, or only among the copies of one book?
-- What status does an `available` copy take when it is missing from the shelf?
+- `borrowed` changes to `available` when its `active` loan is returned.
+- `borrowed` changes to `lost` when its `active` loan is reported as lost. `lost` is final.

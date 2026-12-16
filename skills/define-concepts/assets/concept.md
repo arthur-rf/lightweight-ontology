@@ -30,11 +30,11 @@ One sentence: what it is and what sets it apart from the closest concept, withou
 
 ## Rules
 
-- A sentence that is either true or false.
+- **[R1]** A sentence that is either true or false.
 
 ## Actions
 
-- **name**: what it does, who does it, and when it is refused
+- **[A1] name**: what it does, who does it, and when it is refused
 
 ## When to use
 
@@ -42,7 +42,7 @@ One sentence: what it is and what sets it apart from the closest concept, withou
 
 ## Example
 
-The shortest case or code that shows it.
+The shortest case or code that shows it (2–4 lines).
 
 ## Open questions
 
