@@ -1,0 +1,8 @@
+{
+  "name": "ontology",
+  "version": "0.1.0",
+  "description": "Build a concise, unambiguous knowledge base with one Markdown file per concept, through a guided interview.",
+  "author": { "name": "arthur-rf" },
+  "repository": "https://github.com/arthur-rf/ontology-concept-brief",
+  "license": "MIT"
+}
