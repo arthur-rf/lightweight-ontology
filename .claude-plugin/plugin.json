@@ -1,8 +1,8 @@
 {
   "name": "ontology",
   "version": "0.1.0",
-  "description": "Build a concise, unambiguous knowledge base with one Markdown file per concept, through a guided interview.",
+  "description": "Composable skills to build, review, and derive test scenarios from a lightweight Markdown ontology.",
   "author": { "name": "arthur-rf" },
-  "repository": "https://github.com/arthur-rf/ontology-concept-brief",
+  "repository": "https://github.com/arthur-rf/lightweight-ontology",
   "license": "MIT"
 }

@@ -1,4 +1,4 @@
-# Ontology Concept Brief
+# Lightweight Ontology
 
 A **lightweight ontology in plain Markdown**, built for both humans and LLMs to read and
 navigate: **one short file per concept, all following the same template.**
@@ -66,9 +66,18 @@ Each concept uses only the sections it needs:
 | Example | What does it look like? |
 | Open questions | What is undecided or unconfirmed? |
 
-## The skill
+## Skills
 
-`define-concepts` builds these files with you:
+The plugin provides small, composable skills that work on their own and can be combined
+into larger workflows:
+
+| Skill | Purpose |
+| --- | --- |
+| [`define-concepts`](skills/define-concepts/SKILL.md) | Guided interview to define concepts, subject maps, and the root index; calls `review-concepts` when a subject closes. |
+| [`review-concepts`](skills/review-concepts/SKILL.md) | Independent review of a subject against [8 fixed criteria](skills/review-concepts/references/criteria.md), using another agent/model if desired or a clean-context subagent. |
+| [`define-scenarios`](skills/define-scenarios/SKILL.md) | Walks edge-case and failure paths over defined concepts to produce test-ready `Given \| When \| Then` scenario tables. |
+
+In `define-concepts`, the interview follows five steps:
 
 1. **Target:** it agrees with you on the questions the concepts must answer.
 2. **Concepts:** it breaks a need, existing tables, or a technology into concepts.
@@ -76,9 +85,8 @@ Each concept uses only the sections it needs:
    already exists comes from the code or the official documentation.
 4. **Paths:** it asks about the cases the rules do not settle, such as something that
    happens twice or arrives late. If you do not know, the question is recorded.
-5. **Review:** a reader who did not see the conversation checks the files against
-   [fixed criteria](skills/define-concepts/references/review.md): defined, one meaning,
-   exact, brief, stated once, consistent, supported, and complete.
+5. **Review:** it delegates to [`review-concepts`](skills/review-concepts/SKILL.md) to
+   check the files independently against the eight fixed criteria.
 
 Every round shows what is done and what is missing:
 
@@ -95,8 +103,8 @@ You can stop at any time and run it again to continue.
 Install it in Claude Code:
 
 ```text
-/plugin marketplace add arthur-rf/ontology-concept-brief
-/plugin install ontology@ontology-concept-brief
+/plugin marketplace add arthur-rf/lightweight-ontology
+/plugin install ontology@lightweight-ontology
 ```
 
 Then say what you need:
@@ -105,26 +113,32 @@ Then say what you need:
 /ontology:define-concepts people should be able to borrow books
 /ontology:define-concepts explain the core concepts of EF Core
 /ontology:define-concepts turn the tables in db/schema.sql into concepts
-/ontology:define-concepts review ontology/library
+/ontology:review-concepts ontology/library
+/ontology:define-scenarios ontology/library
 ```
 
 You can also write the files by hand from the templates for
 [the index](skills/define-concepts/assets/index.md),
-[the map](skills/define-concepts/assets/map.md), and
-[a concept](skills/define-concepts/assets/concept.md).
+[the map](skills/define-concepts/assets/map.md),
+[a concept](skills/define-concepts/assets/concept.md),
+[the scenarios index](skills/define-scenarios/assets/scenarios-index.md), and
+[scenarios](skills/define-scenarios/assets/scenario.md).
 
 ## Examples
 
 See the [examples overview](examples/README.md) for two independent examples showing how the same format works for different kinds of subjects:
 
-- [`library/`](examples/library/README.md): book lending (a business/application domain).
+- [`library/`](examples/library/README.md): book lending (a business/application domain), including [`scenarios/`](examples/library/scenarios/README.md) generated in the `define-scenarios` format.
 - [`ef-core/`](examples/ef-core/README.md): EF Core 10 (a technical framework and its abstractions).
 
 ## Other agents
 
-The skill follows the open [Agent Skills](https://agentskills.io/specification) format
-and does not depend on Claude. Only `.claude-plugin/` is specific to Claude Code, the
-only agent supported for now.
+Every skill under `skills/` follows the open [Agent Skills](https://agentskills.io/specification)
+format with no agent-specific tool calls or Claude lock-in. Only `.claude-plugin/` is
+specific to Claude Code, the first harness packaged here. Supporting another agent
+(such as Cursor via `.cursor-plugin/`, Codex, OpenCode, or copying `skills/` into
+`.agents/skills/`) only requires a thin harness adapter—no changes to the skills
+themselves.
 
 ## Credits
 

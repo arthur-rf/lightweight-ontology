@@ -1,6 +1,6 @@
 ---
 name: define-concepts
-description: Builds a concise, unambiguous knowledge base of concepts, with one Markdown file per concept, through a short guided interview that tracks what is done and what is open. Use when defining or changing a domain, turning a need or existing tables into concepts, explaining a framework, library, or abstraction as concepts, creating an ontology, or resuming or reviewing one for clarity.
+description: Builds a concise, unambiguous knowledge base of concepts, with one Markdown file per concept, through a short guided interview that tracks what is done and what is open. Use when defining or changing a domain, turning a need or existing tables into concepts, explaining a framework, library, or abstraction as concepts, creating an ontology, or resuming one.
 license: MIT
 ---
 
@@ -33,7 +33,7 @@ every round.
   in the same sentence, so nothing reads as false on its own.
 - **Be exact.** Never write "usually", "may", "etc.", or "it depends", and never use "can"
   or "by default" without stating the condition.
-- **Be brief.** One sentence per item. If removing it changes no answer, remove it.
+- **Be brief (thin layer).** One sentence per item. Keep only the concepts, sections, and sentences needed to answer the map's questions.
 - **Never guess.** What is not confirmed goes under `Open questions`, and must not be stated
   as fact in another section.
 - **The files say it all.** A reader will not see the conversation. Any caveat or
@@ -120,17 +120,8 @@ questions that the user chose to leave.
 
 ## 5. Review
 
-Review a subject when all its concepts are done, or whenever the user asks for a review.
-Start a separate agent for it, with only [the review criteria](references/review.md) and
-the subject's folder: whoever wrote the text reads what they meant, not what it says.
-Review it yourself only if you cannot start one, and say so.
-
-Fix findings that only change the wording. If a fix changes the meaning, ask the user.
-Then review once more. Show the user what is still failing instead of repeating it again.
-
-Finish with the result of each criterion, the answers to the map's questions, what is open
-or `missing`, and which concept to define next. Call the subject complete only if it
-passes and nothing is open or missing.
+When all concepts in the subject are done, run the
+[review-concepts](../review-concepts/SKILL.md) skill on the subject's folder.
 
 ## Writing
 
