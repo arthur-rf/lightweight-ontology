@@ -16,9 +16,15 @@ One physical item of a [Book](book.md), which the library lends to
 - is of one [Book](book.md)
 - has zero or more [Loans](loan.md), at most one of them `active`
 
-## Life cycle
+## What it does
 
-- A copy starts as `available`.
-- `available` changes to `borrowed` when a [loan](loan.md) starts.
-- `borrowed` changes to `available` when its `active` loan is returned.
-- `borrowed` changes to `lost` when its `active` loan is reported as lost. `lost` is final.
+**Is lent**
+
+- **[R1]** A copy starts as `available`.
+- **[R2]** An `available` copy becomes `borrowed` when a [loan](loan.md) of it starts.
+
+**Comes back, or not**
+
+- **[R3]** A `borrowed` copy becomes `available` when its `active` loan is returned.
+- **[R4]** A `borrowed` copy becomes `lost` when its `active` loan is reported as lost, and never
+  changes again.

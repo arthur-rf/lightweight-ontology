@@ -9,16 +9,17 @@ belongs to a [Driver](driver.md).
 
 - uses exactly one [Driver](driver.md), chosen by configuration
 
-## Rules
+## What it does
+
+The application identifies each file by a key.
+
+**Keeps files**
 
 - **[R1]** The application calls only the storage, never a [driver](driver.md).
+- **[R2]** The storage saves a file, unless its key is already in use.
+- **[R3]** The storage reads or deletes a file only if its key exists.
 
-## Actions
+**Shares files**
 
-All done by the application, which identifies each file by a key.
-
-- **[A1] save**: refused if the key is already in use.
-- **[A2] read**: refused if no file has the key.
-- **[A3] delete**: refused if no file has the key.
-- **[A4] create a temporary link**: refused if no file has the key,
-  or if the [driver](driver.md) does not support links.
+- **[R4]** The storage creates a temporary link to a file if its key exists and the driver supports
+  links.

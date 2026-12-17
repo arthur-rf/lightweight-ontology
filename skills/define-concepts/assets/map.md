@@ -6,7 +6,8 @@ One sentence: what it covers.
 
 ## Questions
 
-1. A question these concepts must answer.
+1. A question these concepts must answer. → [Concept name](concept-name.md) R1, R2
+2. A question that cannot be answered yet. → open
 
 ## Needs
 
@@ -14,11 +15,13 @@ One sentence: what it covers.
 
 ## Concepts
 
-| Concept | Status | Pending |
-| --- | --- | --- |
-| [Concept name](concept-name.md) | active | |
-| [Other concept](other-concept.md) | draft | life cycle |
-| Mentioned concept | missing | what must be defined, and which concepts mention it |
+| Concept | Status |
+| --- | --- |
+| [Concept name](concept-name.md) | active |
+| [Other concept](other-concept.md) | draft |
+| Mentioned concept | missing |
+
+**Pending:** [open questions](open-questions.md)
 
 ## Out of scope
 

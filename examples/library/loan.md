@@ -16,35 +16,31 @@ returned or lost.
 - belongs to one [Member](member.md)
 - is for one [Copy](copy.md)
 
-## Life cycle
+## What it does
 
-- A loan starts as `active`, with `renewed` as `no`, when a [member](member.md) borrows a
+**Starts**
+
+- **[R1]** The loan starts as `active`, with `renewed` as `no`, when a [member](member.md) borrows a
   [copy](copy.md).
-- `active` changes to `returned` when the loan is returned.
-- `active` changes to `lost` when the loan is reported as lost.
-- `returned` and `lost` are final.
+- **[R2]** The loan is due 14 days after the day of borrowing.
 
-## Rules
+**Is renewed**
 
-- **[R1]** The due date is 14 days after the day of borrowing, until a renewal moves it.
-- **[R2]** A loan is overdue when it is `active` and its due date has passed; on the due
-  date itself it is not overdue.
-- **[R3]** Simultaneous requests follow the same limits as requests made one after another.
-- **[R4]** An action that fails halfway changes nothing.
+- **[R3]** When the member renews it, the loan is due 14 days after its current due date, and
+  `renewed` changes to `yes`.
 
-## Actions
+**Becomes overdue**
 
-- **[A1] borrow**: done by the [member](member.md); refused if:
-  - the [copy](copy.md) is not `available`;
-  - the member has an overdue loan;
-  - the member has five or more `active` loans.
-- **[A2] renew**: done by the loan's member; moves the due date to 14 days after the current
-  one and changes `renewed` to `yes`; refused if the loan is overdue, not `active`, or
-  already renewed.
-- **[A3] return**: done by anyone who brings the loan's copy back; refused if that loan is
-  not `active`.
-- **[A4] report as lost**: done by the loan's member; refused if the loan is not `active`.
+- **[R4]** An `active` loan is overdue from the day after its due date.
 
-## Open questions
+**Ends**
 
-- Can a [member](member.md) borrow two [copies](copy.md) of the same [book](book.md) at once?
+- **[R5]** An `active` loan becomes `returned` when anyone brings its copy back.
+- **[R6]** An `active` loan becomes `lost` when its member reports it as lost.
+- **[R7]** A `returned` or `lost` loan never changes again.
+
+**Always**
+
+- **[R8]** Simultaneous requests about loans follow the same limits as requests made one after
+  another.
+- **[R9]** A request about a loan that fails halfway changes nothing.

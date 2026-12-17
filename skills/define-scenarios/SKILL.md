@@ -9,8 +9,7 @@ license: MIT
 Turn the rules of a subject into concrete cases that a test can check, and expose the ones
 that no rule settles. A case without an answer is still a result.
 
-Write one `ontology/<subject>/scenarios/<concept>.md` per concept that has rules, actions, or a
-life cycle, from [the scenario template](assets/scenario.md). Link the folder from the
+Write one `ontology/<subject>/scenarios/<concept>.md` per concept that has rules, from [the scenario template](assets/scenario.md). Link the folder from the
 subject's map.
 
 ## 1. Start from what is written
@@ -43,5 +42,5 @@ run [review-concepts](../review-concepts/SKILL.md) on the subject. The scenarios
 - **Concrete:** specific states, amounts, and dates. `Given` has everything that `Then` depends
   on.
 - **One event per row**, with a result that can be observed.
-- `Ref` names what decides the case: `loan:A1`, `loan:lifecycle`, or `open`.
+- `Ref` names what decides the case: `loan:R1`, or `open`.
 - Keep headings and statuses in English. Write the rest in the project's language.

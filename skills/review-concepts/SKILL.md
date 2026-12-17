@@ -36,7 +36,11 @@ If a concept has a `Source`, also check its claims against that source.
 Stop after every review. Never fix or start another round without the user's answer.
 
 1. Show the round number and the failures, cuts first. For each one, give the fix you suggest, and
-   say whether it removes something or changes the meaning. A gap is a question, never text to add.
+   say whether it removes something or changes the meaning. A gap is a question, never text to add. It goes to
+   `open-questions.md` only if it blocks a question or need of the map, as
+   [define-concepts](../define-concepts/SKILL.md#what-becomes-an-open-question) says. List together
+   the open questions you would drop, so that the user can rescue one by making it a question of the
+   map.
 2. Ask what to do: apply all the suggestions, choose one by one, or stop here.
 3. Apply only what they chose. Then go back to step 1 with a new clean reviewer, and stop again.
 

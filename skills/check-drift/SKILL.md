@@ -23,7 +23,7 @@ the code that calls it. To list the scenarios that depend on a rule, run
 `review-concepts` skill's folder:
 
 ```text
-python3 <review-concepts folder>/scripts/check_ontology.py ontology/ --impact loan:A1
+python3 <review-concepts folder>/scripts/check_ontology.py ontology/ --impact loan:R1
 ```
 
 ## 2. Compare
@@ -34,7 +34,7 @@ python3 <review-concepts folder>/scripts/check_ontology.py ontology/ --impact lo
 - **The code decided something open:** it chose an answer for an open question, an assumption,
   or a `draft` concept. Ask the user to confirm it.
 
-Ignore what affects no rule, status, action, or relation. Code that the ontology does not
+Ignore what affects no rule, status, or relation. Code that the ontology does not
 mention is not drift.
 
 ### Skipped abstraction

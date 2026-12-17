@@ -37,9 +37,10 @@ pass the review.
 ontology/
 ├── README.md          # what the project is, how to navigate, and the subjects
 └── library/           # one folder per subject
-    ├── README.md      # the map: questions, needs, concepts, and what is missing
+    ├── README.md      # the map: questions and the rules that answer them, needs, and concepts
     ├── book.md        # one file per concept
     ├── loan.md
+    ├── open-questions.md  # only what still blocks an answer
     └── scenarios/     # optional: cases to test
         └── loan.md
 ```
@@ -59,13 +60,10 @@ Each concept uses only the sections it needs:
 | Variants | Which kinds are interchangeable, and how do they differ? |
 | Implementations | Which real products or technologies fulfill it? |
 | Relations | What does it connect to, and how many? |
-| Life cycle | How does it start, change, and end? |
 | How it works | What happens, step by step, and why? |
-| Rules | What is always true (`[R1]`)? |
-| Actions | What can be done (`[A1]`), by whom, and when is it refused? |
+| What it does | What does it do, or what happens to it, and under which rules (`[R1]`)? |
 | When to use | When should it be used, and when not? |
 | Example | What does it look like? |
-| Open questions | What is undecided or unconfirmed? |
 
 ## Skills
 
@@ -96,7 +94,8 @@ Usage:
 Templates for authoring by hand:
 [index](skills/define-concepts/assets/index.md),
 [subject map](skills/define-concepts/assets/map.md),
-[concept](skills/define-concepts/assets/concept.md), and
+[concept](skills/define-concepts/assets/concept.md),
+[open questions](skills/define-concepts/assets/open-questions.md), and
 [scenarios](skills/define-scenarios/assets/scenario.md).
 
 ## Checks
@@ -104,12 +103,13 @@ Templates for authoring by hand:
 [`check_ontology.py`](skills/review-concepts/scripts/check_ontology.py) checks that the files
 fit together: links, statuses, relations on both sides, and the rules that scenarios refer to.
 It also warns when a concept is used before it is linked, when a name looks like code, when a source
-has a date, or when a subject or a concept gets too big, and `--impact` lists what depends on a
+has a date, when a question in the map points to no answer, when an open question blocks nothing, or
+when a subject or a concept gets too big, and `--impact` lists what depends on a
 rule. It needs Python 3.9 or later.
 
 ```bash
 python3 skills/review-concepts/scripts/check_ontology.py <project>/ontology
-python3 skills/review-concepts/scripts/check_ontology.py <project>/ontology --impact loan:A1
+python3 skills/review-concepts/scripts/check_ontology.py <project>/ontology --impact loan:R1
 ```
 
 It does not know whether a rule is right. `review-concepts` and `check-drift` read the content,

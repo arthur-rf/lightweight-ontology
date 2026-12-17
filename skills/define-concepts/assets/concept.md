@@ -24,21 +24,24 @@ One sentence: what it is and what sets it apart from the closest concept, withou
 
 - belongs to one [Other concept](other-concept.md)
 
-## Life cycle
-
-- `status` changes to `other-status` when something happens.
-
 ## How it works
 
 1. What happens first, and why.
 
-## Rules
+## What it does
 
-- **[R1]** A sentence that is either true or false.
+**Does something to [another concept](other-concept.md)**
 
-## Actions
+- **[R1]** The concept does something when a condition is met.
+- **[R2]** Otherwise, the concept does something else.
 
-- **[A1] name**: what it does, who does it, and when it is refused
+**Ends**
+
+- **[R3]** The concept becomes `other-status` when something happens to it.
+
+**Always**
+
+- **[R4]** The concept never does what is forbidden in every situation.
 
 ## When to use
 
@@ -47,7 +50,3 @@ One sentence: what it is and what sets it apart from the closest concept, withou
 ## Example
 
 The shortest case that shows it (2–4 lines).
-
-## Open questions
-
-- What is still undecided or unconfirmed?

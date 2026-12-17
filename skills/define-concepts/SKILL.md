@@ -14,9 +14,12 @@ Write in `ontology/`, so that any person or agent can use it without this skill:
 - `README.md`: what the project is and how to navigate, from
   [the index template](assets/index.md).
 - `<subject>/README.md`: the map of a subject, from [the map template](assets/map.md). It
-  holds the questions, the needs, the progress, and what is still missing.
+  holds the questions and where each one is answered, the needs, and the status of each concept.
 - `<subject>/<concept>.md`: one file per concept, from
-  [the concept template](assets/concept.md).
+  [the concept template](assets/concept.md). Only what is decided goes in it.
+- `<subject>/open-questions.md`: what is undecided, from
+  [its template](assets/open-questions.md). The file, and its link in the map,
+  exist only while there is something in it.
 
 ## Principles
 
@@ -45,7 +48,7 @@ Write in `ontology/`, so that any person or agent can use it without this skill:
 - **Explicit over implicit.** When you understand a concept, condition, or relation that nobody
   stated, do not rely on it silently: say it, and where you inferred it from. If something is
   missing to state it exactly, ask for that. Once the user confirms, write it in the files; if
-  it stays unclear, record it under `Open questions`. If it changes no answer to the map's
+  it stays unclear, see [what becomes an open question](#what-becomes-an-open-question). If it changes no answer to the map's
   questions and serves none of its needs, leave it out.
 - **Play devil's advocate.** People describe the happy path. Bring up the cases they did not
   think of, so that they think, not to settle every one.
@@ -64,8 +67,8 @@ Write in `ontology/`, so that any person or agent can use it without this skill:
 - **Be exact.** A rule is true or false in any case. Keep its conditions and exceptions with
   it.
 - **The files say it all.** A reader will not see the conversation. If the user asks you to
-  assume something, write the rule and add "Assumed: <rule ID>. Confirm?" to
-  `Open questions`.
+  assume something, write the rule and list it as assumed in
+  `open-questions.md`.
 
 ## 1. Set the target
 
@@ -101,12 +104,12 @@ separate subjects, so that a business rule never depends on what supports it.
 | --- | --- |
 | Has its own identity, life cycle, or rules | Concept |
 | Only describes another thing | Property |
-| Something done to it | Action |
-| A stage it goes through | Life cycle status |
+| Something it does, or that happens to it | Rule, in the concept that acts |
+| A stage it goes through | Status, and a rule for each change |
 | A condition or guarantee | Rule |
 | Interchangeable ways to fulfill one role | Variants of one concept |
 | A named product or technology that fulfills a role | Implementation of that concept |
-| A feature, flow, or screen | Actions and rules of the concepts involved |
+| A feature, flow, or screen | Rules of the concepts involved |
 
 People name the product and mean the role. Use what you know to infer the concept behind it: ask
 yourself what else could be in its place, and what all of those have in common. Do not ask the
@@ -117,7 +120,7 @@ processes the payment, I want to see in the panel whether it worked" gives:
 | --- | --- |
 | PagSeguro | Implementation of **Payment provider**, inferred: Stripe or Mercado Pago could be in its place |
 | the payment | Concept **Payment** |
-| whether it worked | Life cycle statuses of Payment: approved, refused |
+| whether it worked | Statuses of Payment: approved, refused |
 | when it processes | Implied: there is a time with no result yet. Ask what the panel shows then |
 | the panel | A screen: not a concept |
 
@@ -126,7 +129,8 @@ A table or class is evidence, not a concept. Ask what unexplained names and code
 If the subject is an application, also ask early what it depends on. Define the role of each
 dependency as a concept, with its variants and implementations.
 
-Show each concept in one sentence, and what was left out. Once the user confirms, create the
+Show each concept in one sentence, with what it does, and what was left out. A concept that only
+repeats what another one does is usually not needed. Once the user confirms, create the
 files as `draft`. A concept that is mentioned but has no file goes in the map as `missing`, or
 under `Out of scope`.
 
@@ -142,7 +146,7 @@ Each round, update the files, show the progress, and ask at most five questions:
 ```text
 **Progress: 1 of 4 concepts closed**
 - [x] Member
-- [ ] Loan (now): missing life cycle, rules
+- [ ] Loan (now): missing when it ends
 - [ ] Copy: missing relations
 - [ ] Book: not started
 ```
@@ -151,14 +155,28 @@ Each round, update the files, show the progress, and ask at most five questions:
   concrete case.
 - If an answer is vague, ask for the exact condition. If it contradicts another, resolve that
   first.
-- If the user does not know, or says "leave it like that for now", record it under
-  `Open questions`, to be discussed another day, and move on. Do not write it as a rule, and do
-  not ask again in this conversation.
+- If the user does not know, or says "leave it like that for now", do not write it as a rule, do not
+  ask again in this conversation, and move on. Whether it is recorded depends on the next section.
 
 Before closing a concept, challenge it with the few likely or costly cases, within the map's
 questions: what if it happens twice, late, at the limit, or stops halfway? An open case does not prevent closing.
+A case is a reason to think, not something to write down.
 Then show the concept in a few lines, with the
 gaps you found, and ask the user to close it.
+
+### What becomes an open question
+
+Confront each doubt with the map, yours and the user's, before writing it:
+
+1. **The rules already answer it**, even if the answer is uncomfortable: it is not open. Drop it.
+2. **Without it, a question or a need of the map has no answer even for the usual case:** write one
+   line in `open-questions.md`, starting with the question it blocks (`Q2`) or with `Need`.
+3. **It is something new**, such as an exception, a rare case, or a detail that the usual case does
+   not need: do not write it. Mention it once in the conversation, and ask whether it
+   should become a question of the map. If not, it is gone.
+
+One decision per line, in one short sentence, and at most two per question of the map: with more, keep
+the two that decide the most, and treat the rest as new. When it is answered, write the rule and delete the line.
 
 ## 4. Review
 
@@ -170,10 +188,30 @@ meaning changes later, it goes back to `draft`.
 
 - Only the title, the status, and the description are required. Add another section only if it
   helps answer a question, in the template's order.
-- Keep headings, labels, statuses, and IDs (`[R1]`, `[A1]`) in English. Write the rest in the
+- **A concept reads as a story about it.** Whoever reads the file from top to bottom must learn who or
+  what it is, what it does, and under which conditions:
+  - Under `What it does`, group the rules by what the concept does, or by what happens to it if it
+    does not act. Each group title is a verb ("Enters the gym", "Expires"), in the order in which
+    things happen, with what always holds at the end.
+  - Each rule is one short, complete sentence whose subject is who acts: "The student enters when no
+    fee is overdue", never "Allowed when no fee is overdue". It makes sense when read alone.
+  - A rule lives with who acts: entering belongs to Student, not to Entry. If who acts has no file,
+    it goes in the concept acted on, still with who acts as the subject. The other concept only says
+    what changes in itself.
+  - Someone who acts has in their file everything they do in the case, not only what has a
+    restriction: the student pays the fee and enters the gym. What paying changes is said in Fee.
+  - Only who can act is the subject of an action. A ticket does not notify anyone: "The technician
+    on duty is notified when the ticket is opened".
+  - A change of status and a limit are rules too. Each is said once.
+  - Leave `What it does` out when it would only repeat the description or a rule of another concept.
+- In the map, each question points to the rules that answer it, with `→`. If they are not enough, it
+  also says `open`.
+- If a shorter text gives the same answer, use it. Add an example only when the rules are not enough.
+- Keep section headings, labels, statuses, and IDs (`[R1]`) in English, but not the titles of the
+  groups of rules. Write the rest in the
   project's language.
 - `Source` names the document and its section, or the system it came from, and nothing else: no
-  decisions, values, or dates. What is undecided goes under `Open questions`, and once decided it
+  decisions, values, or dates. What is undecided goes to `open-questions.md`, and once decided it
   becomes a rule.
 - `Also known as` takes only names that people use or have used. A name that was only proposed, or
   that exists only in code, stays out.

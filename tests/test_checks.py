@@ -110,6 +110,27 @@ class Checks(unittest.TestCase):
                 self.assertEqual(code, 0)
                 self.assertIn(expected, output) if expected else self.assertEqual("OK\n", output)
 
+    def test_questions(self):
+        a = VALID["s/README.md"]
+        for question, opened, expected in [
+            ("1. Why? → [A](a.md) R1", "", "OK\n"),
+            ("1. Why? → [A](a.md) R1; open", "- **Q1** [A](a.md): which?", "OK\n"),
+            ("1. Why? → [A](a.md) R1", "- **Need** [A](a.md): which?", "OK\n"),
+            ("1. Why?", "", "points to no answer"),
+            ("1. Why? → [A](a.md) R1, R9", "", "points to a:R9"),
+            ("1. Why? → open", "", "disagree"),
+            ("1. Why? → [A](a.md) R1", "- **Q1** [A](a.md): which?", "disagree"),
+            ("1. Why? → [A](a.md) R1", "- **Q7** [A](a.md): which?", "blocks no question"),
+            ("1. Why? → [A](a.md) R1", "- What about this?", "blocks no question"),
+            ("1. Why? → open", "- **Q1** a?\n- **Q1** b?\n- **Q1** c?", "more than 2 for question 1"),
+        ]:
+            with self.subTest(question=question, opened=opened):
+                self.setUp()
+                self.write({"s/README.md": f"{a}\n## Questions\n\n{question}\n", "s/open-questions.md": f"# Open\n\n{opened}\n"})
+                self.assertIn(expected, run(CHECKER, self.root)[1])
+        self.write({"s/a.md": VALID["s/a.md"] + "\n## Open questions\n\n- Which?\n"})
+        self.assertIn("move what is open", run(CHECKER, self.root)[1])
+
     def test_impact(self):
         self.write({})
         output = run(CHECKER, self.root, "--impact", "a:R1")[1]

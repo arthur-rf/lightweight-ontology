@@ -1,6 +1,6 @@
 {
   "name": "ontology",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Composable skills and deterministic checks to build, review, derive scenarios from, and detect drift against a lightweight Markdown ontology.",
   "author": { "name": "arthur-rf" },
   "repository": "https://github.com/arthur-rf/lightweight-ontology",

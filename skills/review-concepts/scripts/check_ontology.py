@@ -13,6 +13,8 @@ from pathlib import Path
 
 MAX_CONCEPTS = 12
 MAX_LINES = 50
+MAX_OPEN = 2
+OPEN = "open-questions.md"
 
 CODE = re.compile(r"```.*?```|`[^`\n]*`", re.S)
 LINK = re.compile(r"\]\(([^)\s#:]+\.md)(?:#[^)]*)?\)")
@@ -43,8 +45,8 @@ def links(text: str, folder: Path) -> list[Path]:
 
 
 def concepts_of(folder: Path) -> list[Path]:
-    """Return the files of a folder, without its README.md."""
-    return [path for path in sorted(folder.glob("*.md")) if path.name != "README.md"]
+    """Return the files of a folder, without its README.md and open questions."""
+    return [path for path in sorted(folder.glob("*.md")) if path.name not in ("README.md", OPEN)]
 
 
 def title_of(path: Path) -> str:
@@ -111,6 +113,36 @@ def subjects_of(root: Path) -> list[Path]:
     return [path for path in sorted(root.iterdir()) if path.is_dir() and any(path.glob("*.md"))]
 
 
+def items(text: str, start: str) -> list[str]:
+    """Return the list items whose first line matches `start`, each with its continuation lines."""
+    return re.findall(rf"^{start}.*(?:\n[ \t]+\S.*)*", text, re.M)
+
+
+def check_questions(folder: Path, known: set) -> tuple[list[str], list[str]]:
+    """Check that the map's questions point to rules, and that open questions block one of them."""
+    errors, warnings = [], []
+    opened = items(read(folder / OPEN), "- ")
+    blocked = [number for line in opened for number in re.findall(r"^- \*\*Q(\d+)\*\*", line)]
+    for number in sorted({n for n in blocked if blocked.count(n) > MAX_OPEN}):
+        warnings.append(f"{folder.name}/{OPEN}: more than {MAX_OPEN} for question {number}: keep what decides the most")
+    numbers = set()
+    for question in items(section(read(folder / "README.md"), "Questions"), r"\d+\. "):
+        number, (_, arrow, answer) = question.split(".")[0], question.partition("→")
+        numbers.add(number)
+        if not arrow:
+            warnings.append(f"{folder.name}: question {number} points to no answer: add `→` and its rules, or `open`")
+        for slug, ids in re.findall(r"\]\(([\w-]+)\.md\)((?:,?\s*[A-Z]\d+)+)", answer):
+            missing = [item for item in re.findall(r"[A-Z]\d+", ids) if (slug, item) not in known]
+            errors += [f"{folder.name}: question {number} points to {slug}:{item}, which does not exist" for item in missing]
+        if arrow and bool(re.search(r"(?<!\w)open\b(?!-)", answer)) != (number in blocked):
+            warnings.append(f"{folder.name}: question {number} and {OPEN} disagree on whether it is open")
+    for line in opened:
+        match = re.match(r"- \*\*(?:Q(\d+)|Need)\b", line)
+        if not match or (match.group(1) and match.group(1) not in numbers):
+            warnings.append(f"{folder.name}/{OPEN}: blocks no question or need of the map: {line.splitlines()[0]}")
+    return errors, warnings
+
+
 def check_subject(folder: Path, everything: list[Path]) -> tuple[list[str], list[str]]:
     """Return the errors and warnings of one subject."""
     errors, warnings = [], []
@@ -141,6 +173,12 @@ def check_subject(folder: Path, everything: list[Path]) -> tuple[list[str], list
         if any(DATE.search(source) for source in SOURCE.findall(text)):
             warnings.append(f"{name}: the source has a date: name only the document and its section")
 
+        for heading in ("Life cycle", "Actions"):
+            if section(text, heading):
+                warnings.append(f"{name}: say what is in {heading} as rules under What it does, and update what refers to them")
+        if section(text, "Open questions"):
+            warnings.append(f"{name}: move what is open to {OPEN}, if it blocks a question of the map")
+
         ids = ITEM.findall(text)
         errors += [f"{name}: {item} is used twice" for item in sorted({i for i in ids if ids.count(i) > 1})]
         known |= {(path.stem, item) for item in ids}
@@ -149,6 +187,10 @@ def check_subject(folder: Path, everything: list[Path]) -> tuple[list[str], list
         for other in links(section(text, "Relations"), folder):
             if other.is_file() and path.resolve() not in links(section(read(other), "Relations"), other.parent):
                 errors.append(f"{name}: {other.name} does not list this relation back")
+
+    found = check_questions(folder, known)
+    errors += found[0]
+    warnings += found[1]
 
     for path in concepts_of(folder / "scenarios"):
         for row in rows(path):
