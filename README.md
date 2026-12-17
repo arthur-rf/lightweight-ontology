@@ -26,7 +26,8 @@ with you. It suggests ways to define them, but you decide, and it never invents:
 cannot answer yet is a gap in the business or in a definition, and finding it is part of the
 result.
 
-The second is the **thin layer**: the least that answers the questions you chose. What changes
+The second is the **thin layer**: the least that answers the questions you chose and meets the needs
+you declared, such as being auditable. What changes
 no decision stays out, and a subject that is correct but heavier than it needs to be does not
 pass the review.
 
@@ -34,9 +35,9 @@ pass the review.
 
 ```text
 ontology/
-├── README.md          # how to navigate, and the subjects
+├── README.md          # what the project is, how to navigate, and the subjects
 └── library/           # one folder per subject
-    ├── README.md      # the map: questions, concepts, and what is missing
+    ├── README.md      # the map: questions, needs, concepts, and what is missing
     ├── book.md        # one file per concept
     ├── loan.md
     └── scenarios/     # optional: cases to test
@@ -102,7 +103,8 @@ Templates for authoring by hand:
 
 [`check_ontology.py`](skills/review-concepts/scripts/check_ontology.py) checks that the files
 fit together: links, statuses, relations on both sides, and the rules that scenarios refer to.
-It also warns when a subject or a concept gets too big, and `--impact` lists what depends on a
+It also warns when a concept is used before it is linked, when a name looks like code, when a source
+has a date, or when a subject or a concept gets too big, and `--impact` lists what depends on a
 rule. It needs Python 3.9 or later.
 
 ```bash

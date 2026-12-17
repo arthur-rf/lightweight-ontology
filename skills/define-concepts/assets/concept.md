@@ -4,13 +4,13 @@
 
 One sentence: what it is and what sets it apart from the closest concept, without relying on its own name.
 
-**Also known as:** other names for the same thing
+**Also known as:** other names that people use, or have used, for the same thing
 
-**Source:** table, file, or page where it is defined
+**Source:** the document and section, or the system, it comes from
 
 ## Properties
 
-- **name** (`column_or_field`): what it represents
+- **name**: what it represents
 
 ## Variants
 

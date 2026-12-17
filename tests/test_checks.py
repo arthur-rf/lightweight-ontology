@@ -67,6 +67,49 @@ class Checks(unittest.TestCase):
                 self.assertEqual(code, 1)
                 self.assertIn(message, output)
 
+    def test_unlinked(self):
+        def warnings(text):
+            self.setUp()
+            page = "# {}\n\n**Status:** active\n\n{}\n"
+            row = "| [{0}]({1}.md) | active |\n"
+            self.write({
+                "s/README.md": VALID["s/README.md"] + row.format("Order", "order") + row.format("Order line", "line"),
+                "s/order.md": page.format("Order", "What people buy."),
+                "s/line.md": page.format("Order line", text),
+            })
+            code, output = run(CHECKER, self.root)
+            self.assertEqual(code, 0)
+            return output
+
+        self.assertIn("order.md is used without a link first in Rules", warnings("x\n\n## Rules\n\n- Two orders."))
+        self.assertEqual("OK\n", warnings("One [Order](order.md), and the order again."))
+        self.assertIn("first in the description", warnings("An order, then [Order](order.md)."))
+        self.assertEqual("OK\n", warnings("An order line, `order`, and reorder."))
+
+    def test_other_subject(self):
+        map_, page = "# T\n\n## Concepts\n\n| [{0}]({1}.md) | active |\n", "# {}\n\n**Status:** active\n\n{}\n"
+        self.write({"t/README.md": map_.format("Client", "client"), "t/client.md": page.format("Client", "It pays."),
+                    "s/b.md": VALID["s/b.md"] + "\n## Rules\n\n- **[R1]** Clients pay.\n"})
+        self.assertIn("t/client.md is used without a link first in Rules", run(CHECKER, self.root)[1])
+
+    def test_code_details(self):
+        a = VALID["s/a.md"]
+        for text, expected in {
+            "The due_date moves.": "due_date",
+            "It is `PAID`.": "PAID",
+            "See `dueDate`.": "dueDate",
+            "The CPF, the LGPD, PagSeguro, and `paid`.": None,
+            "**Source:** table tb_x, Section 2": None,
+            "## Implementations\n\n- **X**: says `PAID`": None,
+            "**Source:** interview, 2026-12-17": "the source has a date",
+        }.items():
+            with self.subTest(text):
+                self.setUp()
+                self.write({"s/a.md": f"{a}\n{text}\n"})
+                code, output = run(CHECKER, self.root)
+                self.assertEqual(code, 0)
+                self.assertIn(expected, output) if expected else self.assertEqual("OK\n", output)
+
     def test_impact(self):
         self.write({})
         output = run(CHECKER, self.root, "--impact", "a:R1")[1]

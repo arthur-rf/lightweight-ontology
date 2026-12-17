@@ -8,6 +8,10 @@ One sentence: what it covers.
 
 1. A question these concepts must answer.
 
+## Needs
+
+- **Need**: what the product must guarantee, such as being auditable, and why.
+
 ## Concepts
 
 | Concept | Status | Pending |
@@ -19,3 +23,7 @@ One sentence: what it covers.
 ## Out of scope
 
 - A topic left out on purpose, and why.
+
+## Settled in review
+
+- What a review questioned and the user decided to keep as it is, and why.

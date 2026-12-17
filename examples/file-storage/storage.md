@@ -11,7 +11,7 @@ belongs to a [Driver](driver.md).
 
 ## Rules
 
-- **[R1]** The application calls only the storage, never a driver.
+- **[R1]** The application calls only the storage, never a [driver](driver.md).
 
 ## Actions
 
@@ -21,4 +21,4 @@ All done by the application, which identifies each file by a key.
 - **[A2] read**: refused if no file has the key.
 - **[A3] delete**: refused if no file has the key.
 - **[A4] create a temporary link**: refused if no file has the key,
-  or if the driver does not support links.
+  or if the [driver](driver.md) does not support links.

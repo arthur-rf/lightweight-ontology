@@ -11,9 +11,10 @@ drive: choose what to ask next, and always show what is left.
 
 Write in `ontology/`, so that any person or agent can use it without this skill:
 
-- `README.md`: how to navigate, from [the index template](assets/index.md).
+- `README.md`: what the project is and how to navigate, from
+  [the index template](assets/index.md).
 - `<subject>/README.md`: the map of a subject, from [the map template](assets/map.md). It
-  holds the questions, the progress, and what is still missing.
+  holds the questions, the needs, the progress, and what is still missing.
 - `<subject>/<concept>.md`: one file per concept, from
   [the concept template](assets/concept.md).
 
@@ -22,9 +23,13 @@ Write in `ontology/`, so that any person or agent can use it without this skill:
 - **From a real case to the definition.** The user knows the subject, often without having put it
   into words. Start from something that really happens, in their vocabulary, and only then name
   the concepts and rules behind it.
-- **Concepts, not code.** Define what things are, what they are for, and which rules they follow,
-  in the domain or in the application. Classes, types, libraries, and bugs stay out. Code is only
-  a source to learn from.
+- **Independent of the code.** Define what things are, what they are for, and which rules they
+  follow, in the domain or in the application. Code is only a source to learn from. Test: if a
+  column, table, class, or field were renamed or removed, or the system rewritten, would the concept
+  change? If not, that detail stays out. Names in snake_case or camelCase and values in capitals,
+  such as `IN_ANALYSIS`, are signs of it: write what they mean to the business ("under analysis").
+  Leave such details out by default, say which ones you left out, and ask only when one may hide a
+  business rule.
 - **Keep concepts pure.** A concept says what something is, whoever provides it. A product or
   technology that fulfills it, such as S3 for a storage driver, is an implemented concept: list
   it under `Implementations` of the pure one, never in its name, description, or rules. Test:
@@ -41,13 +46,19 @@ Write in `ontology/`, so that any person or agent can use it without this skill:
   stated, do not rely on it silently: say it, and where you inferred it from. If something is
   missing to state it exactly, ask for that. Once the user confirms, write it in the files; if
   it stays unclear, record it under `Open questions`. If it changes no answer to the map's
-  questions, leave it out.
+  questions and serves none of its needs, leave it out.
 - **Play devil's advocate.** People describe the happy path. Bring up the cases they did not
   think of, so that they think, not to settle every one.
-- **Thin layer.** Write the least that answers the map's questions. What
+- **Thin layer.** Write the least that answers the map's questions and meets its needs. What
   changes no decision stays out. When in doubt, leave it out.
 - **One term, one meaning.** Within a subject, use one name for each thing. If a word has two
-  meanings, split it into two concepts.
+  meanings, split it into two concepts. Choose each name with the user: the one the business already
+  uses, specific enough that nobody reads it as an everyday word ("Work order", not "Job"). Then use
+  only that name in the text, never a synonym.
+- **A defined term is always a link.** Link a concept the first time each section uses it, so that a
+  person or an agent knows that the word has a definition, and where. An unlinked word has its
+  everyday meaning: if you need a concept's name in another sense, use another word. A concept that
+  belongs to another subject or another ontology links to its original file, and is not defined again.
 - **One fact, one place.** State it in the concept it belongs to and link to it from the
   others. Only relations appear on both sides.
 - **Be exact.** A rule is true or false in any case. Keep its conditions and exceptions with
@@ -62,8 +73,15 @@ Read the existing `ontology/`, and what the user points to: documents, code, a l
 that your tools can reach. Take from it only what the subject needs, and record it as the
 `Source`. If you cannot open something, say so. If there is a map, continue from what is pending.
 
-Propose the fewest questions that cover the need, and ask the user to confirm them. They set
-the scope: a concept that helps answer none of them stays out.
+If the index does not say what the project is, propose it in two to four sentences, from what you
+read and what the user said, and ask them to confirm it. It gives only the purpose: the problem, for
+whom, and the result. Rules, numbers, concept definitions, and products stay out, so that it never
+competes with the concepts. If a subject does not fit it, ask which of the two is wrong.
+
+Propose the fewest questions that cover what they want, and ask the user to confirm them. Also ask
+what the product must guarantee beyond its main flow, such as being auditable, meeting a law, or
+protecting data, and record each one they confirm under `Needs` in the map. Questions and needs set
+the scope: a concept that serves none of them stays out.
 
 ## 2. Find the concepts
 
@@ -154,5 +172,10 @@ meaning changes later, it goes back to `draft`.
   helps answer a question, in the template's order.
 - Keep headings, labels, statuses, and IDs (`[R1]`, `[A1]`) in English. Write the rest in the
   project's language.
+- `Source` names the document and its section, or the system it came from, and nothing else: no
+  decisions, values, or dates. What is undecided goes under `Open questions`, and once decided it
+  becomes a rule.
+- `Also known as` takes only names that people use or have used. A name that was only proposed, or
+  that exists only in code, stays out.
 - In each relation, say how many there are, in the project's language.
 - Never reuse or renumber an ID: scenarios and code may refer to it.

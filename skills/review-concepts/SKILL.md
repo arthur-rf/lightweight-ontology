@@ -10,12 +10,13 @@ Check a subject (`ontology/<subject>/`) with a reader who has not seen the conve
 whoever wrote the text reads what they meant, not what it says.
 
 The reviewer holds the reins on complexity. A subject that is correct but heavier than its
-questions need does not pass.
+questions and needs require does not pass.
 
 ## 1. Check the files
 
 Run [`scripts/check_ontology.py`](scripts/check_ontology.py), from this skill's folder, and fix
-what it reports. Without Python, say so and go on. `OK` means that the files fit together, not
+its errors and missing links. What it says looks like code goes to the user with the failures of step
+3: suggest removing it or saying it in business words. Without Python, say so and go on. `OK` means that the files fit together, not
 that the rules are right.
 
 ```text
@@ -30,16 +31,30 @@ if you cannot start one, and say so.
 
 If a concept has a `Source`, also check its claims against that source.
 
-## 3. Fix
+## 3. Decide and fix, one round at a time
 
-- Start with the cuts. Ask the user before removing a rule, an action, or a concept, and before
-  any fix that changes the meaning.
-- Never grow the subject to satisfy the reviewer. A gap goes to the user as a question.
-- Review once more after the fixes, and then show what still fails. Do not repeat again.
+Stop after every review. Never fix or start another round without the user's answer.
+
+1. Show the round number and the failures, cuts first. For each one, give the fix you suggest, and
+   say whether it removes something or changes the meaning. A gap is a question, never text to add.
+2. Ask what to do: apply all the suggestions, choose one by one, or stop here.
+3. Apply only what they chose. Then go back to step 1 with a new clean reviewer, and stop again.
+
+So that the rounds come to an end:
+
+- **What the user declined never comes back**, in this conversation or another. Before the next
+  round, record it under `Settled in review` in the map, in one line with the reason if they gave
+  one, so that every new reviewer reads it. If a reviewer raises it anyway, drop it without showing
+  it. If something that was fixed comes back, the fix failed: say so.
+- **Finish** when no failure is left besides those. "Optional" cuts do not call for another round.
+- **Recommend stopping** when a fix causes a new failure, when reviewers contradict each other, or
+  at the fifth round. Show what is left and let the user choose.
 
 ## 4. Report
 
-Give `PASS` or `FAIL` for each criterion, the answers to the map's questions, and the result:
+When the rounds end, for whatever reason, give `PASS` or `FAIL` for each criterion, the answers to
+the map's questions, what the user accepted as it is (it does not count as a failure), and the
+result:
 
 - **Complete:** everything passes, and nothing is open or `missing`.
 - **Reviewed, with open questions:** everything passes, and what is open is listed. This is a

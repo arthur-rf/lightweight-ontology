@@ -18,6 +18,11 @@ CODE = re.compile(r"```.*?```|`[^`\n]*`", re.S)
 LINK = re.compile(r"\]\(([^)\s#:]+\.md)(?:#[^)]*)?\)")
 STATUS = re.compile(r"^\*\*Status:\*\* (draft|active)\s*$", re.M)
 ITEM = re.compile(r"^\s*[-*] \*\*\[([A-Z]\d+)\]", re.M)
+SPACES = r"\s+"
+# snake_case anywhere. Capitals and camelCase only in backticks: without them, they may be acronyms or brands.
+CODE_NAME = re.compile(r"(?<!\w)[A-Za-z0-9]+(?:_[A-Za-z0-9]+)+(?!\w)|`[A-Z]{2,}`|`[a-z]+(?:[A-Z][a-z0-9]*)+`")
+DATE = re.compile(r"\b\d{4}-\d{2}-\d{2}\b|\b\d{1,2}/\d{1,2}/\d{4}\b")
+SOURCE = re.compile(r"^\*\*Source:\*\*.*$", re.M)
 REF = re.compile(r"([\w-]+):([A-Z]\d+|lifecycle)")
 
 
@@ -42,6 +47,58 @@ def concepts_of(folder: Path) -> list[Path]:
     return [path for path in sorted(folder.glob("*.md")) if path.name != "README.md"]
 
 
+def title_of(path: Path) -> str:
+    """Return the name of a concept: its `# heading`."""
+    match = re.search(r"^# (.+)$", read(path), re.M)
+    return match.group(1).strip() if match else ""
+
+
+def mention(title: str) -> re.Pattern:
+    """Return a pattern for a concept's name, with the common English and Portuguese plurals."""
+    plurals = {"y": "(?:y|ies)", "ão": "(?:ão|ões|ãos|ães)", "m": "(?:ms?|ns)", "l": "(?:ls?|is)"}
+    words = []
+    for word in title.split():
+        ending = next((end for end in plurals if len(word) > 3 and word.lower().endswith(end)), "")
+        stem = re.escape(word[: len(word) - len(ending)])
+        words.append(stem + (plurals[ending] if ending else "(?:s|es)?"))
+    return re.compile(rf"(?<![\w-]){SPACES.join(words)}(?![\w-])", re.I)
+
+
+def unlinked(path: Path, files: list[Path]) -> list[str]:
+    """Return the concepts that a section uses before linking to them. `files` can span subjects."""
+    body = re.sub(r"^(?:# |\*\*(?:Status|Source|Also known as):).*$", "", read(path), flags=re.M)
+    parts = re.split(r"^## (.+)$", CODE.sub("", body), flags=re.M)
+    sections = [("the description", parts[0]), *zip(parts[1::2], parts[2::2])]
+    # A name that this subject defines wins over the same name in another subject.
+    own = {title_of(p).lower() for p in files if p.parent == path.parent}
+    targets = [p for p in files if title_of(p) and (p.parent == path.parent or title_of(p).lower() not in own)]
+    # Longer names first, so that "Order" is not found inside "Order line".
+    targets.sort(key=lambda p: -len(title_of(p)))
+    found: dict[str, list[str]] = {}
+    for heading, text in sections:
+        first_link = {}
+        for link in LINK.finditer(text):
+            first_link.setdefault((path.parent / link.group(1)).resolve(), link.start())
+        # Blank what was already matched, keeping every position.
+        text = re.sub(r"\[[^\]]*\]\([^)]*\)", lambda m: "." * len(m.group()), text)
+        for target in targets:
+            pattern = mention(title_of(target))
+            match = pattern.search(text)
+            text = pattern.sub(lambda m: "." * len(m.group()), text)
+            if match and target != path and match.start() < first_link.get(target.resolve(), len(text)):
+                name = target.name if target.parent == path.parent else f"{target.parent.name}/{target.name}"
+                found.setdefault(name, []).append(heading)
+    return [f"{name} is used without a link first in {', '.join(where)}" for name, where in found.items()]
+
+
+def code_names(text: str) -> list[str]:
+    """Return what looks like code. `Source` and `Implementations` may name it."""
+    text = SOURCE.sub("", text)
+    text = text.replace(section(text, "Implementations") or "\0", "")
+    text = re.sub(r"\]\([^)]*\)", "]", text)
+    return sorted({match.group().strip("`") for match in CODE_NAME.finditer(text)})
+
+
 def rows(path: Path) -> list[str]:
     """Return the table lines of a file."""
     return [line for line in read(path).splitlines() if line.startswith("|")]
@@ -54,7 +111,7 @@ def subjects_of(root: Path) -> list[Path]:
     return [path for path in sorted(root.iterdir()) if path.is_dir() and any(path.glob("*.md"))]
 
 
-def check_subject(folder: Path) -> tuple[list[str], list[str]]:
+def check_subject(folder: Path, everything: list[Path]) -> tuple[list[str], list[str]]:
     """Return the errors and warnings of one subject."""
     errors, warnings = [], []
     listed = section(read(folder / "README.md"), "Concepts").splitlines()
@@ -77,6 +134,12 @@ def check_subject(folder: Path) -> tuple[list[str], list[str]]:
             errors.append(f"{name}: the map shows another status")
         if sum(1 for line in text.splitlines() if line.strip()) > MAX_LINES:
             warnings.append(f"{name}: more than {MAX_LINES} lines: cut or split")
+
+        warnings += [f"{name}: {message}" for message in unlinked(path, everything)]
+        if code := code_names(text):
+            warnings.append(f"{name}: looks like code, not a concept: {', '.join(code)}")
+        if any(DATE.search(source) for source in SOURCE.findall(text)):
+            warnings.append(f"{name}: the source has a date: name only the document and its section")
 
         ids = ITEM.findall(text)
         errors += [f"{name}: {item} is used twice" for item in sorted({i for i in ids if ids.count(i) > 1})]
@@ -128,8 +191,9 @@ def main() -> int:
     subjects = subjects_of(root)
     if not subjects:
         errors.append("no subject found")
+    everything = [path for folder in subjects for path in concepts_of(folder)]
     for folder in subjects:
-        found = check_subject(folder)
+        found = check_subject(folder, everything)
         errors += found[0]
         warnings += found[1]
     for message in [f"WARNING: {w}" for w in warnings] + [f"ERROR: {e}" for e in errors]:

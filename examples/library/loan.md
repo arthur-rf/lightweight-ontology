@@ -8,7 +8,7 @@ returned or lost.
 ## Properties
 
 - **status**: `active`, `returned`, or `lost`
-- **due date**: the last day to return the copy
+- **due date**: the last day to return the [copy](copy.md)
 - **renewed**: `yes` or `no`
 
 ## Relations
@@ -18,7 +18,8 @@ returned or lost.
 
 ## Life cycle
 
-- A loan starts as `active`, with `renewed` as `no`, when a member borrows a copy.
+- A loan starts as `active`, with `renewed` as `no`, when a [member](member.md) borrows a
+  [copy](copy.md).
 - `active` changes to `returned` when the loan is returned.
 - `active` changes to `lost` when the loan is reported as lost.
 - `returned` and `lost` are final.
@@ -33,8 +34,8 @@ returned or lost.
 
 ## Actions
 
-- **[A1] borrow**: done by the member; refused if:
-  - the copy is not `available`;
+- **[A1] borrow**: done by the [member](member.md); refused if:
+  - the [copy](copy.md) is not `available`;
   - the member has an overdue loan;
   - the member has five or more `active` loans.
 - **[A2] renew**: done by the loan's member; moves the due date to 14 days after the current
@@ -46,4 +47,4 @@ returned or lost.
 
 ## Open questions
 
-- Can a member borrow two copies of the same book at once?
+- Can a [member](member.md) borrow two [copies](copy.md) of the same [book](book.md) at once?
