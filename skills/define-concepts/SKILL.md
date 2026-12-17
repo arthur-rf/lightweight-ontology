@@ -124,13 +124,21 @@ processes the payment, I want to see in the panel whether it worked" gives:
 | when it processes | Implied: there is a time with no result yet. Ask what the panel shows then |
 | the panel | A screen: not a concept |
 
+The same goes for the means by which something is done, not only for brands: a card at the gym's
+turnstile is a variant of **Identification**, because a face or a fingerprint could be in its place.
+Extract the role even if the case has only one means. "The rule would be the same with another one" is
+the sign that there is a role, never a reason to leave it out. Means that do different things are
+different concepts: a card says who the student is, while a release by the front desk lets someone in
+despite a rule or a failure.
+
 A table or class is evidence, not a concept. Ask what unexplained names and codes mean.
 
 If the subject is an application, also ask early what it depends on. Define the role of each
 dependency as a concept, with its variants and implementations.
 
 Show each concept in one sentence, with what it does, and what was left out. A concept that only
-repeats what another one does is usually not needed. Once the user confirms, create the
+repeats what another one does is usually not needed, unless it is a role that something in the case
+fulfills. Once the user confirms, create the
 files as `draft`. A concept that is mentioned but has no file goes in the map as `missing`, or
 under `Out of scope`.
 

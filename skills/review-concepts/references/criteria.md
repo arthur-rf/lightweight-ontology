@@ -28,7 +28,7 @@ Try to remove each item. If every question in the map still has the same answer,
 still met, it fails:
 
 - **Concept:** no identity, rules, or life cycle of its own, and no question or relation
-  needs it. Make it a property or status, or drop it. Having a single implementation is never
+  needs it. Make it a property or status, or drop it. Having a single implementation or variant is never
   a reason to cut a concept or to merge it into the product.
 - **Rule:** repeats another one, states the obvious, or describes how the code
   works instead of what is true.
