@@ -25,10 +25,23 @@ Write in `ontology/`, so that any person or agent can use it without this skill:
 - **Concepts, not code.** Define what things are, what they are for, and which rules they follow,
   in the domain or in the application. Classes, types, libraries, and bugs stay out. Code is only
   a source to learn from.
+- **Keep concepts pure.** A concept says what something is, whoever provides it. A product or
+  technology that fulfills it, such as S3 for a storage driver, is an implemented concept: list
+  it under `Implementations` of the pure one, never in its name, description, or rules. Test:
+  swap S3 for a competitor, and every name, description, relation, and rule must still be true.
+  Extract the pure concept even when there is only one product and the user expects no other:
+  today's only provider is a fact about today, not part of the concept. Whether the code gets an
+  abstraction is the implementer's decision, which [check-drift](../check-drift/SKILL.md) asks
+  them to make explicit. The product is the concept only when the subject is the product itself.
 - **Steer, never invent.** Suggest ways to define the concepts: a split, a missing concept, a
   better name, a rule that would settle a case. Say what each one leads to and which you would
   pick. It stays a suggestion until the user chooses it. When they have no answer, you found a gap in the business or in
   the definition of a concept: that is a result of the interview, so record it.
+- **Explicit over implicit.** When you understand a concept, condition, or relation that nobody
+  stated, do not rely on it silently: say it, and where you inferred it from. If something is
+  missing to state it exactly, ask for that. Once the user confirms, write it in the files; if
+  it stays unclear, record it under `Open questions`. If it changes no answer to the map's
+  questions, leave it out.
 - **Play devil's advocate.** People describe the happy path. Bring up the cases they did not
   think of, so that they think, not to settle every one.
 - **Thin layer.** Write the least that answers the map's questions. What
@@ -74,13 +87,26 @@ separate subjects, so that a business rule never depends on what supports it.
 | A stage it goes through | Life cycle status |
 | A condition or guarantee | Rule |
 | Interchangeable ways to fulfill one role | Variants of one concept |
+| A named product or technology that fulfills a role | Implementation of that concept |
 | A feature, flow, or screen | Actions and rules of the concepts involved |
+
+People name the product and mean the role. Use what you know to infer the concept behind it: ask
+yourself what else could be in its place, and what all of those have in common. Do not ask the
+user which role it plays: propose it, and let them confirm. For example, "when PagSeguro
+processes the payment, I want to see in the panel whether it worked" gives:
+
+| In the sentence | Becomes |
+| --- | --- |
+| PagSeguro | Implementation of **Payment provider**, inferred: Stripe or Mercado Pago could be in its place |
+| the payment | Concept **Payment** |
+| whether it worked | Life cycle statuses of Payment: approved, refused |
+| when it processes | Implied: there is a time with no result yet. Ask what the panel shows then |
+| the panel | A screen: not a concept |
 
 A table or class is evidence, not a concept. Ask what unexplained names and codes mean.
 
-If the subject is an application, also ask early what it depends on and what is expected to be
-replaced or to gain another version. That is where an abstraction belongs: define the role as a
-concept, with its variants.
+If the subject is an application, also ask early what it depends on. Define the role of each
+dependency as a concept, with its variants and implementations.
 
 Show each concept in one sentence, and what was left out. Once the user confirms, create the
 files as `draft`. A concept that is mentioned but has no file goes in the map as `missing`, or

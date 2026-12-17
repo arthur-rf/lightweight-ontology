@@ -15,6 +15,11 @@ also the application concepts that support them, such as a solution that plugs i
 
 > The application calls only the storage, never a driver.
 
+Its purpose is to extract the concepts behind what people say. The business says "PagSeguro"; the
+concept is a payment provider, and PagSeguro is the one that implements it today. Whether the code
+follows that separation is up to whoever writes it, but `check-drift` asks them to say so on
+purpose, and the ontology always shows it.
+
 It has two hearts. The first is the **interview**: you know the subject, often without having
 put it into words, and the skill starts from a real use case and draws the concepts out of it
 with you. It suggests ways to define them, but you decide, and it never invents: what you
@@ -51,6 +56,7 @@ Each concept uses only the sections it needs:
 | Source | Where is it defined? |
 | Properties | What describes it? |
 | Variants | Which kinds are interchangeable, and how do they differ? |
+| Implementations | Which real products or technologies fulfill it? |
 | Relations | What does it connect to, and how many? |
 | Life cycle | How does it start, change, and end? |
 | How it works | What happens, step by step, and why? |

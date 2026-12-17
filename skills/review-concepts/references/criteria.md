@@ -10,8 +10,10 @@ what you know about the topic. Do not edit anything.
 | --- | --- |
 | **Thin** | Nothing can be cut or merged without losing an answer to the map's questions. See [the thin test](#the-thin-test). |
 | **Defined** | The description says what the concept is and what sets it apart from the closest one, without relying on its own name. |
+| **Pure** | Names, descriptions, and rules stay true if the product or technology behind them is swapped. A product appears only under `Implementations`, `Source`, or `Open questions`, unless the subject is the product itself. |
 | **One meaning** | Within this subject folder, each term means one thing in every file, and each thing has one name. Aliases appear only under `Also known as`. |
 | **Exact** | Every rule, transition, and action states the conditions that change its outcome (no unqualified "usually", "may", "etc.", "can", or "by default"). |
+| **Explicit** | No answer to the map's questions depends on a concept, condition, or relation that the reader has to infer. For each one, say what is implied, where, and what to ask the user to make it explicit. |
 | **Stated once** | Each fact is in one concept file. Only relations appear on both sides. Scenarios link to rule IDs (`[R#]`, `[A#]`) and add no new rules. |
 | **Consistent** | No two statements contradict each other across concepts and `scenarios/`, and both sides of a relation agree on how many. |
 | **Supported** | What already exists has a `Source`. Interpretations, and behavior observed in code but not confirmed as intended, are marked as such. |
@@ -22,7 +24,8 @@ what you know about the topic. Do not edit anything.
 Try to remove each item. If every question in the map still has the same answer, it fails:
 
 - **Concept:** no identity, rules, or life cycle of its own, and no question or relation
-  needs it. Make it a property or status, or drop it.
+  needs it. Make it a property or status, or drop it. Having a single implementation is never
+  a reason to cut a concept or to merge it into the product.
 - **Rule or action:** repeats another one, states the obvious, or describes how the code
   works instead of what is true.
 - **Detail:** precision that changes no decision in this subject.

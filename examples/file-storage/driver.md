@@ -15,6 +15,10 @@ The part that makes a [Storage](storage.md) work with one specific place to keep
 - **Local disk**: keeps files in a folder; `supports links` is `no`.
 - **Remote service**: keeps files on another server; `supports links` is `yes`.
 
+## Implementations
+
+- **S3**: a remote service.
+
 ## Relations
 
 - is used by zero or more [Storages](storage.md)

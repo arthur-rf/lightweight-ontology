@@ -16,6 +16,10 @@ One sentence: what it is and what sets it apart from the closest concept, withou
 
 - **Name**: what makes it different from the others
 
+## Implementations
+
+- **Product or technology**: which variant it is, and only what it does differently
+
 ## Relations
 
 - belongs to one [Other concept](other-concept.md)
