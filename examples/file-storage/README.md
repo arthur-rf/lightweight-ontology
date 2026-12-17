@@ -2,7 +2,7 @@
 
 # File storage
 
-How an application keeps files in different places without changing its own code.
+How an application keeps files in different places without changing how it works.
 
 ## Questions
 

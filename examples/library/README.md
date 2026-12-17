@@ -4,7 +4,7 @@
 
 How members borrow copies of books from the library, from borrowing to return or loss.
 
-**Scenarios:** [scenarios/](scenarios/README.md)
+**Scenarios:** [Loan](scenarios/loan.md), [Copy](scenarios/copy.md)
 
 ## Questions
 
@@ -18,7 +18,7 @@ How members borrow copies of books from the library, from borrowing to return or
 
 | Concept | Status | Pending |
 | --- | --- | --- |
-| [Loan](loan.md) | active | 1 open question |
+| [Loan](loan.md) | active | |
 | [Copy](copy.md) | active | |
 | [Member](member.md) | active | |
 | [Book](book.md) | active | |

@@ -1,65 +1,70 @@
 ---
 name: define-concepts
-description: "Builds a concise, unambiguous lightweight ontology in Markdown (one file per concept) through a short guided interview that tracks progress. Use when defining or changing a domain, turning a need or existing tables into concepts, explaining a framework, infrastructure, or code abstraction (such as pluggable drivers) as concepts, or resuming concept work. Skip when only reviewing existing concepts (use review-concepts), generating test scenarios (use define-scenarios), or checking code drift (use check-drift)."
+description: "Builds a concise, unambiguous lightweight ontology in Markdown (one file per concept) through a short guided interview that tracks progress. Use when defining or changing a domain, turning a need or existing tables into concepts, explaining an application or framework abstraction (such as pluggable drivers) as concepts, or resuming concept work. Skip when only reviewing existing concepts (use review-concepts), generating test scenarios (use define-scenarios), or checking code drift (use check-drift)."
 license: MIT
 ---
 
 # Define concepts
 
-Lead the user to a set of concepts that answers their questions precisely. You drive:
-choose what to ask next and always show what is left.
+Lead the user to the smallest set of concepts that answers their questions precisely. You
+drive: choose what to ask next, and always show what is left.
 
-Keep a root `ontology/README.md`, following [the index template](assets/index.md), so the
-knowledge base is self-contained: any human or agent can navigate to the right subject and
-interpret `active`/`draft`/`missing` statuses without reading this skill. If the project
-has an `AGENTS.md` or `CLAUDE.md`, suggest adding one line pointing to `ontology/README.md`.
+Write in `ontology/`, so that any person or agent can use it without this skill:
 
-Each subject is a folder, `ontology/<subject>/`, with:
-
-- one `<concept>.md` per concept, following [the concept template](assets/concept.md);
-- one `README.md`, the map of the subject, following [the map template](assets/map.md).
-
-The map records the target, the progress, and what is still to be created. Update it
-every round.
+- `README.md`: how to navigate, from [the index template](assets/index.md).
+- `<subject>/README.md`: the map of a subject, from [the map template](assets/map.md). It
+  holds the questions, the progress, and what is still missing.
+- `<subject>/<concept>.md`: one file per concept, from
+  [the concept template](assets/concept.md).
 
 ## Principles
 
-- **Thin layer.** This comes first. Write the least that answers the map's questions: the
-  fewest concepts, sections, and sentences. A detail that changes no decision stays out,
-  and so do tutorials and how the code works inside. When in doubt, leave it out.
-- **One term, one meaning (per subject).** Each subject folder is a bounded context: use
-  the concept's own name everywhere inside it, and put aliases only under `Also known as`.
-  Cross-subject links qualify the subject (`../billing/customer.md`). If a word has two
-  meanings inside one subject, split it into two concepts.
-- **One fact, one place.** State each rule in the concept it belongs to and link from the
-  others. Only reciprocal relation links appear on both sides.
-- **Rule and exception together.** Keep every rule, transition, or action with its exceptions.
-  When a rule has multiple exceptions, use readable sub-bullets instead of one nested sentence.
-- **Be exact.** State every condition, overload, or configuration dependency explicitly
-  instead of leaving `"usually"`, `"may"`, `"etc."`, `"can"`, or `"by default"` unqualified.
-- **Be brief.** One sentence per item, and an example only when it clarifies a rule.
-- **Never guess.** Unconfirmed items go under `Open questions` and must not be stated as
-  fact elsewhere.
-- **The files say it all.** A reader will not see the conversation. If the user tells you to
-  assume something, write the rule and list it under `Open questions` as
-  "Assumed: <rule ID>. Confirm?" until the user confirms it.
+- **From a real case to the definition.** The user knows the subject, often without having put it
+  into words. Start from something that really happens, in their vocabulary, and only then name
+  the concepts and rules behind it.
+- **Concepts, not code.** Define what things are, what they are for, and which rules they follow,
+  in the domain or in the application. Classes, types, libraries, and bugs stay out. Code is only
+  a source to learn from.
+- **Steer, never invent.** Suggest ways to define the concepts: a split, a missing concept, a
+  better name, a rule that would settle a case. Say what each one leads to and which you would
+  pick. It stays a suggestion until the user chooses it. When they have no answer, you found a gap in the business or in
+  the definition of a concept: that is a result of the interview, so record it.
+- **Play devil's advocate.** People describe the happy path. Bring up the cases they did not
+  think of, so that they think, not to settle every one.
+- **Thin layer.** Write the least that answers the map's questions. What
+  changes no decision stays out. When in doubt, leave it out.
+- **One term, one meaning.** Within a subject, use one name for each thing. If a word has two
+  meanings, split it into two concepts.
+- **One fact, one place.** State it in the concept it belongs to and link to it from the
+  others. Only relations appear on both sides.
+- **Be exact.** A rule is true or false in any case. Keep its conditions and exceptions with
+  it.
+- **The files say it all.** A reader will not see the conversation. If the user asks you to
+  assume something, write the rule and add "Assumed: <rule ID>. Confirm?" to
+  `Open questions`.
 
 ## 1. Set the target
 
-When authoring or changing a subject, read the whole subject folder (`ontology/<subject>/`),
-relevant documents, and code first to prevent contradictions (whereas answering questions
-later uses selective navigation from `ontology/README.md`). If the subject already has a
-map, continue from what is pending in it.
+Read the existing `ontology/`, and what the user points to: documents, code, a link, or a system
+that your tools can reach. Take from it only what the subject needs, and record it as the
+`Source`. If you cannot open something, say so. If there is a map, continue from what is pending.
 
-Propose the fewest questions that cover the need, ten at most, and ask the user to confirm
-them. Do not add topics the user did not bring up; list them as `Out of scope`. If a
-subject grows beyond ~12 concepts, suggest splitting it into smaller subjects.
+Propose the fewest questions that cover the need, and ask the user to confirm them. They set
+the scope: a concept that helps answer none of them stays out.
 
 ## 2. Find the concepts
 
-A concept can be anything with a meaning of its own: something people deal with, such as a
-loan, or a part of the software, such as a driver. Many products need both. Keep them in
-separate subjects, so that a business rule never depends on how the code supports it.
+Walk through one real use case with the user, from what triggers it to the result. At each step, ask what comes in, what is decided, by whom and how often that
+changes, and what can go wrong. Then ask what happens out of the ordinary, and who or what is
+treated differently.
+
+Take the concepts from the case, and show where each one appears in it. One word that covers
+several steps usually hides several concepts. If the field has a name for something, offer it and
+explain it in one sentence.
+
+A concept is anything with a meaning of its own: something people deal with, such as a loan,
+or a part an application is made of, such as a driver. Keep the domain and the application in
+separate subjects, so that a business rule never depends on what supports it.
 
 | What you find | Becomes |
 | --- | --- |
@@ -71,66 +76,57 @@ separate subjects, so that a business rule never depends on how the code support
 | Interchangeable ways to fulfill one role | Variants of one concept |
 | A feature, flow, or screen | Actions and rules of the concepts involved |
 
-A table or class is evidence, not a concept: one may hold two concepts, and a join table
-may hide one. Ask what unexplained codes mean.
+A table or class is evidence, not a concept. Ask what unexplained names and codes mean.
 
-Show each concept with one sentence, and what was left out. Once the user confirms,
-create or update `ontology/README.md`, the map, and the files with `Status: draft`.
+If the subject is an application, also ask early what it depends on and what is expected to be
+replaced or to gain another version. That is where an abstraction belongs: define the role as a
+concept, with its variants.
 
-Every concept mentioned in a file must be in the map. If it has no file, mark it `missing`
-with what must be defined. If left out on purpose, move it to `Out of scope`.
+Show each concept in one sentence, and what was left out. Once the user confirms, create the
+files as `draft`. A concept that is mentioned but has no file goes in the map as `missing`, or
+under `Out of scope`.
 
 ## 3. Complete one concept at a time
 
-Where the answer comes from depends on the concept:
+- **It is being decided:** ask the user.
+- **It already exists:** look it up in the code or the official documentation, and record the
+  `Source`. What the code does is not always what was intended: ask before turning odd
+  behavior into a rule.
 
-- **Being decided:** the user decides. Ask.
-- **Already exists:** the code or official documentation decides. Look it up and record
-  the `Source`. **Observed vs. intended:** do not canonize suspicious, accidental, or legacy
-  code behavior as a domain rule—flag it as observed in code and ask whether it is
-  intentional or a bug. If you cannot verify it, put it under `Open questions`.
-
-Give every rule (`**[R1]**`, `**[R2]**`) and action (`**[A1]**`, `**[A2]**`) a stable ID
-within its concept file so scenarios and code drift checks can reference it.
-
-Each round, update the files, show progress, and ask at most five concrete questions:
+Each round, update the files, show the progress, and ask at most five questions:
 
 ```text
-**Progress: 1 of 4 concepts active**
+**Progress: 1 of 4 concepts closed**
 - [x] Member
 - [ ] Loan (now): missing life cycle, rules
 - [ ] Copy: missing relations
 - [ ] Book: not started
 ```
 
-- Ask only when different answers would change the file. One decision per question.
-- For standard technical choices, propose a default the user can accept with `"yes"`. For
-  business policies (incentives, permissions, refusal rules), offer two short options with
-  tradeoffs instead of nudging `"yes"`.
-- If an answer is vague, ask for the exact condition. If it contradicts another rule,
-  resolve it first (reopening the concept to `draft` if it was `active`).
-- If the user does not know, keep it under `Open questions` and move on.
+- Ask only when different answers would change the file. One decision per question, with a
+  concrete case.
+- If an answer is vague, ask for the exact condition. If it contradicts another, resolve that
+  first.
+- If the user does not know, or says "leave it like that for now", record it under
+  `Open questions`, to be discussed another day, and move on. Do not write it as a rule, and do
+  not ask again in this conversation.
 
-## 4. Question the paths
+Before closing a concept, challenge it with the few likely or costly cases, within the map's
+questions: what if it happens twice, late, at the limit, or stops halfway? An open case does not prevent closing.
+Then show the concept in a few lines, with the
+gaps you found, and ask the user to close it.
 
-Before closing a concept, check for unsettled cases: an action in an unexpected status,
-duplicate or concurrent events (on both resources and per-user limits), late/boundary inputs,
-and halfway failures. Write answers as rules or record unknowns under `Open questions`.
+## 4. Review
 
-Show a brief summary (including assumptions and open items) and ask to close one concept—or
-a batch of ready concepts—before setting `Status: active`. An `active` concept may keep
-`Open questions` that the user explicitly chose to leave open.
-
-## 5. Review
-
-Run [review-concepts](../review-concepts/SKILL.md) on the subject's folder. It checks the
-files, cuts what is not needed, and looks for ambiguity.
+When the concepts are closed, run [review-concepts](../review-concepts/SKILL.md) on the
+subject. A concept becomes `active` when the user closed it and the review passed. If its
+meaning changes later, it goes back to `draft`.
 
 ## Writing
 
-- Keep the template's order. Keep only its headings, bold labels, IDs (`[R1]`, `[A1]`), and
-  `draft` or `active` in English. Write everything else in the project's language.
-- Only the title, the status, and the description are required. Include another section only
-  if it helps answer a map question. Never leave placeholders.
-- Name files in lowercase with hyphens. Write reciprocal relation links on both concepts,
-  stating how many on each side.
+- Only the title, the status, and the description are required. Add another section only if it
+  helps answer a question, in the template's order.
+- Keep headings, labels, statuses, and IDs (`[R1]`, `[A1]`) in English. Write the rest in the
+  project's language.
+- In each relation, say how many there are, in the project's language.
+- Never reuse or renumber an ID: scenarios and code may refer to it.

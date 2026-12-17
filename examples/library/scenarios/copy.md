@@ -1,4 +1,4 @@
-[← Scenarios index](README.md) · [Copy](../copy.md)
+[← Subject map](../README.md) · [Copy](../copy.md)
 
 # Copy scenarios
 

@@ -1,4 +1,4 @@
-[← Scenarios index](README.md) · [Concept](../concept-name.md)
+[← Subject map](../README.md) · [Concept](../concept-name.md)
 
 # Concept name scenarios
 

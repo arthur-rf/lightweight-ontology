@@ -24,4 +24,4 @@ The part that makes a [Storage](storage.md) work with one specific place to keep
 - **[R1]** Every driver provides save, read, and delete. It provides temporary
   links exactly when `supports links` is `yes`.
 - **[R2]** Every driver reports a key already in use, and a key that no file has, with the
-  same errors.
+  same errors as every other driver.

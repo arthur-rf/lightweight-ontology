@@ -13,7 +13,7 @@ One sentence: what it covers.
 | Concept | Status | Pending |
 | --- | --- | --- |
 | [Concept name](concept-name.md) | active | |
-| [Other concept](other-concept.md) | draft | life cycle, 2 open questions |
+| [Other concept](other-concept.md) | draft | life cycle |
 | Mentioned concept | missing | what must be defined, and which concepts mention it |
 
 ## Out of scope

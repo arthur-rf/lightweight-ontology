@@ -17,13 +17,13 @@ import tempfile
 from pathlib import Path
 
 IGNORED_PARTS = {".git", "node_modules", "target", ".venv", "__pycache__", "dist", "build"}
-NOT_CODE = {"", ".md", ".txt", ".png", ".jpg", ".svg", ".lock"}
+NOT_CODE = {".md", ".txt", ".png", ".jpg", ".svg", ".lock"}
 CHECKER = Path(__file__).resolve().parent.parent / "skills/review-concepts/scripts/check_ontology.py"
 
 
 def first_time(session_id: str) -> bool:
     """Return True once per session, using an empty marker file in the temp directory."""
-    safe_id = re.sub(r"[^A-Za-z0-9-]", "", session_id)
+    safe_id = re.sub(r"[^A-Za-z0-9_-]", "", session_id)
     if not safe_id:
         return True
     marker = Path(tempfile.gettempdir()) / f"lightweight-ontology-{safe_id}"
@@ -56,9 +56,8 @@ def message_for(payload: dict) -> str | None:
         result = subprocess.run(
             [sys.executable, str(CHECKER), str(ontology)], capture_output=True, text=True, check=False
         )
-        if result.returncode == 0:
-            return None
-        return f"Ontology check after editing {rel}:\n{result.stderr.strip()}"
+        problems = [line for line in (result.stdout + result.stderr).splitlines() if not line.startswith("OK")]
+        return f"Ontology check after editing {rel}:\n" + "\n".join(problems) if problems else None
 
     if rel.suffix.lower() in NOT_CODE or not first_time(str(payload.get("session_id") or "")):
         return None

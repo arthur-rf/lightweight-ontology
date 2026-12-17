@@ -42,7 +42,7 @@ One sentence: what it is and what sets it apart from the closest concept, withou
 
 ## Example
 
-The shortest case or code that shows it (2–4 lines).
+The shortest case that shows it (2–4 lines).
 
 ## Open questions
 

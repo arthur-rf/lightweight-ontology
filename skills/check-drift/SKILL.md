@@ -6,61 +6,39 @@ license: MIT
 
 # Check drift
 
-Compare code changes against `ontology/` in both directions so neither the code nor the
-ontology drifts silently. Report findings first; do not edit code or ontology until the
-user chooses how to resolve each conflict.
+Compare a code change with `ontology/` in both directions. Only report: the user decides how to
+resolve each conflict.
 
-## 1. Run deterministic checks first
+This is a guided review, not a guarantee. Say what you did not check.
 
-Run [check_ontology.py](../review-concepts/scripts/check_ontology.py), which is in the
-`review-concepts` skill's folder, not in the project. If Python 3 is not available, say so
-and go on:
+## 1. Find what the change touches
+
+Read the change: what the user named, or the uncommitted work, or else the branch against its
+base. Include new files, and changes to `ontology/` itself.
+
+From `ontology/README.md`, open the concepts that the change can affect, directly or through
+the code that calls it. To list the scenarios that depend on a rule, run
+[check_ontology.py](../review-concepts/scripts/check_ontology.py), which is in the
+`review-concepts` skill's folder:
 
 ```text
-python3 <review-concepts folder>/scripts/check_ontology.py ontology/
+python3 <review-concepts folder>/scripts/check_ontology.py ontology/ --impact loan:A1
 ```
 
-Report any broken links, missing reciprocal relations, invalid statuses, or orphaned
-scenario references immediately.
+## 2. Compare
 
-## 2. Identify scope and affected concepts
+- **The code breaks a rule:** nothing shows that the rule was meant to change. Likely a bug.
+- **The ontology is out of date:** the behavior changed on purpose, and a rule or a scenario
+  did not.
+- **The code decided something open:** it chose an answer for an open question, an assumption,
+  or a `draft` concept. Ask the user to confirm it.
 
-1. Read the change scope: what the user named, or the current `git diff` (staged and
-   unstaged, or against the base branch).
-2. Read `ontology/README.md`, then open only the subject map(s) and concept files whose
-   domain, `Source:`, or rule IDs (`[R#]`, `[A#]`) overlap with the changed code.
-3. For each touched concept or rule ID, run the same script with `ontology/ --impact <id>`
-   (adding `--code .` if code/tests carry `ontology:` tags) to list affected scenarios and
-   related concepts.
+Ignore what affects no rule, status, action, or relation. Code that the ontology does not
+mention is not drift.
 
-## 3. Check both directions
+## 3. Report
 
-Classify every concrete mismatch into one of three buckets:
+For each finding, give the code location, the rule and its scenarios, and the options: fix the
+code, or update the ontology and run [review-concepts](../review-concepts/SKILL.md).
 
-- **Code violates ontology (likely bug):** the code change breaks an `active` rule,
-  action precondition, or life-cycle transition in `ontology/` with no sign that the
-  business rule was meant to change.
-- **Ontology is stale (likely intended change):** the code intentionally changed behavior,
-  added a state or rule, or removed a constraint, leaving `ontology/` or `scenarios/`
-  outdated.
-- **Unsettled (`Open questions` / `missing`):** the code implemented a choice for a case
-  currently listed under `Open questions`, `missing`, or an `open` scenario—ask the user
-  to confirm whether to promote it into a rule.
-
-Ignore formatting, refactors, or implementation details that do not affect any rule,
-state, action, or relation. A code change that the ontology does not mention is not drift:
-propose a new rule only if one of the map's questions needs it.
-
-## 4. Report and wait for decision
-
-For each finding, report:
-
-1. **Direction:** `Code violates ontology` | `Ontology is stale` | `Resolves open question`.
-2. **Code location:** file and symbol or diff hunk.
-3. **Ontology reference:** concept file, rule ID (such as `loan:A1`), and impacted
-   scenarios.
-4. **Concrete options:** fix the code to match the rule, or update the concept (and
-   impacted scenarios) and run [review-concepts](../review-concepts/SKILL.md).
-
-If no mismatch is found, state which files and concepts were checked and confirm they are
-aligned.
+Finish with what you checked, and the changed files you could not connect to any concept.

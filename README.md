@@ -1,54 +1,46 @@
 # Lightweight Ontology
 
-A **lightweight ontology in plain Markdown**, built for both humans and LLMs to read,
-check, and keep aligned with code: **one short file per concept, stable rule IDs, and
-deterministic validation.**
+A **lightweight ontology of concepts in plain Markdown**, for people and LLMs: one short file
+per concept, all following the same template.
 
-> **Status:** experimental toolkit under active iteration. There is no formal empirical
-> benchmark against plain glossaries yet.
+> **Status:** experimental. Suggestions are welcome in the issues.
 
 ## The idea
 
-A **lightweight ontology** states what exists in a subject, how those things relate, and
-which rules apply to them—in plain Markdown rather than formal OWL/RDF. It covers business
-domains and also the code concepts that support them, such as a framework or a solution
-that plugs into several drivers.
+An ontology states what exists in a subject, how those things relate, and which rules apply to
+them. This one uses plain Markdown instead of formal OWL/RDF. It covers business domains, and
+also the application concepts that support them, such as a solution that plugs into several drivers.
 
-Its heart is the **thin layer**: the least that answers the questions you chose. What
-changes no decision stays out, and the reviewer fails a subject that is correct but heavier
-than it needs to be.
+> A copy has at most one active loan at a time.
 
-```text
-> A Copy has at most one active Loan at a time.
-> [A1] borrow: refused if the member has an overdue loan or five or more active loans.
-```
+> The application calls only the storage, never a driver.
 
-It separates **answering questions** from **authoring**:
+It has two hearts. The first is the **interview**: you know the subject, often without having
+put it into words, and the skill starts from a real use case and draws the concepts out of it
+with you. It suggests ways to define them, but you decide, and it never invents: what you
+cannot answer yet is a gap in the business or in a definition, and finding it is part of the
+result.
 
-- **Reading (selective):** start at `ontology/README.md` → open `<subject>/README.md` →
-  read only the 1–2 concept files you need and follow links.
-- **Authoring / reviewing:** read the entire `<subject>/` folder (a bounded context of
-  ~12 concepts at most) to prevent contradictions.
-- **Honest statuses:** `active` means reviewed and currently agreed (except items listed
-  under `Open questions`), `draft` means unconfirmed, and `missing` means referenced with
-  no file yet.
+The second is the **thin layer**: the least that answers the questions you chose. What changes
+no decision stays out, and a subject that is correct but heavier than it needs to be does not
+pass the review.
 
 ## Structure
 
 ```text
 ontology/
-├── README.md          # root index: navigation, bounded-context rules, status guide
-└── library/           # one folder per subject (bounded context)
-    ├── README.md      # subject map: questions, concept statuses, Out of scope
-    ├── book.md        # one concept per file
-    ├── copy.md
-    ├── loan.md        # rules [R1..], actions [A1..]
-    ├── member.md
-    └── scenarios/     # optional test-ready scenarios referencing rule IDs
-        ├── README.md
-        ├── copy.md
+├── README.md          # how to navigate, and the subjects
+└── library/           # one folder per subject
+    ├── README.md      # the map: questions, concepts, and what is missing
+    ├── book.md        # one file per concept
+    ├── loan.md
+    └── scenarios/     # optional: cases to test
         └── loan.md
 ```
+
+To answer a question, open the index, then the map, then only the concepts you need. A concept
+is `draft` until the user agrees with it and the review passes; then it is `active`. One that is
+mentioned but has no file yet is `missing`.
 
 Each concept uses only the sections it needs:
 
@@ -56,28 +48,26 @@ Each concept uses only the sections it needs:
 | --- | --- |
 | Description | What is it, and what sets it apart? |
 | Also known as | What else is it called? |
-| Source | Where is it defined in code or docs? |
+| Source | Where is it defined? |
 | Properties | What describes it? |
 | Variants | Which kinds are interchangeable, and how do they differ? |
 | Relations | What does it connect to, and how many? |
 | Life cycle | How does it start, change, and end? |
 | How it works | What happens, step by step, and why? |
-| Rules | What invariants (`[R1]`, `[R2]`) always hold? |
+| Rules | What is always true (`[R1]`)? |
 | Actions | What can be done (`[A1]`), by whom, and when is it refused? |
 | When to use | When should it be used, and when not? |
-| Example | Shortest 2–4 line case or code snippet |
+| Example | What does it look like? |
 | Open questions | What is undecided or unconfirmed? |
 
 ## Skills
 
-Four small, composable skills work independently and compose cleanly:
-
 | Skill | Purpose |
 | --- | --- |
-| [`define-concepts`](skills/define-concepts/SKILL.md) | Guided interview to define concepts, rule IDs, maps, and `ontology/README.md`; delegates review to `review-concepts`. |
-| [`review-concepts`](skills/review-concepts/SKILL.md) | Independent review that holds complexity back: what to cut first, then ambiguity, contradictions, and claims without support. |
-| [`define-scenarios`](skills/define-scenarios/SKILL.md) | Walks edge-case and failure paths over concepts to produce `Ref \| Given \| When \| Then` scenario tables linked to rule IDs. |
-| [`check-drift`](skills/check-drift/SKILL.md) | Compares `git diff` or changed code against `ontology/` in both directions (`Code violates ontology` vs `Ontology is stale`). |
+| [`define-concepts`](skills/define-concepts/SKILL.md) | Interviews you until the concepts answer your questions. |
+| [`review-concepts`](skills/review-concepts/SKILL.md) | Independent review: what to cut first, then what is ambiguous or contradictory. |
+| [`define-scenarios`](skills/define-scenarios/SKILL.md) | Turns the rules into cases to test, and exposes the ones nobody decided. |
+| [`check-drift`](skills/check-drift/SKILL.md) | Compares a code change with the ontology, in both directions. |
 
 Install in Claude Code:
 
@@ -99,50 +89,41 @@ Usage:
 Templates for authoring by hand:
 [index](skills/define-concepts/assets/index.md),
 [subject map](skills/define-concepts/assets/map.md),
-[concept](skills/define-concepts/assets/concept.md),
-[scenarios index](skills/define-scenarios/assets/scenarios-index.md), and
+[concept](skills/define-concepts/assets/concept.md), and
 [scenarios](skills/define-scenarios/assets/scenario.md).
 
-## Deterministic checks & hooks
+## Checks
 
-Prompts alone do not prevent drift.
-[`check_ontology.py`](skills/review-concepts/scripts/check_ontology.py) (Python 3, no
-dependencies) checks:
-
-- broken relative Markdown links and local `Source:` paths;
-- valid statuses (`active`, `draft`, `missing`);
-- map consistency (statuses and `Open questions` counts);
-- bidirectional `Relations` links within each subject;
-- duplicate rule/action IDs and orphaned scenario `Ref`s;
-- size: warns above 12 concepts or 10 questions per subject, or 50 lines per concept;
-- impact analysis (`--impact <concept-or-id>`, optional `--code <dir>` for `ontology:` tags).
+[`check_ontology.py`](skills/review-concepts/scripts/check_ontology.py) checks that the files
+fit together: links, statuses, relations on both sides, and the rules that scenarios refer to.
+It also warns when a subject or a concept gets too big, and `--impact` lists what depends on a
+rule. It needs Python 3.9 or later.
 
 ```bash
 python3 skills/review-concepts/scripts/check_ontology.py <project>/ontology
 python3 skills/review-concepts/scripts/check_ontology.py <project>/ontology --impact loan:A1
 ```
 
-**Claude Code hook:** [`hooks/hooks.json`](hooks/hooks.json) acts only in projects with an
-`ontology/` folder, and never blocks. It checks each ontology file that Claude edits, and on
-the first code edit of a session it reminds Claude to run `check-drift`.
+It does not know whether a rule is right. `review-concepts` and `check-drift` read the content,
+and they help a review; they do not guarantee that code and ontology agree.
 
-**Other agents and CI:** copy the script into the project and run it in CI or a pre-commit
-hook.
+In projects with an `ontology/` folder, a [Claude Code hook](hooks/hooks.json) runs this check
+on each ontology file that Claude edits, and reminds Claude once per session to run
+`check-drift`. It never blocks.
 
 ## Examples
 
 - [`library/`](examples/library/README.md): a business domain, with
-  [scenarios](examples/library/scenarios/README.md).
+  [scenarios](examples/library/scenarios/loan.md).
 - [`file-storage/`](examples/file-storage/README.md): a framework and infrastructure
   concept, with interchangeable drivers.
 
 ## Other agents
 
-Every skill under `skills/` follows the open [Agent Skills](https://agentskills.io/specification)
-format with no agent-specific tool calls or Claude lock-in. Only `.claude-plugin/` and
-`hooks/` are specific to Claude Code. Supporting another agent (Cursor `.cursor-plugin/`,
-Codex, OpenCode, or copying `skills/` into `.agents/skills/`) only requires a thin
-harness adapter; automatic edit hooks are harness-specific per agent.
+The skills follow the open [Agent Skills](https://agentskills.io/specification) format and use
+nothing specific to Claude. Copy the whole `skills/` folder, because the skills use each
+other's files. Only Claude Code is packaged and tested here; `.claude-plugin/` and `hooks/`
+are specific to it.
 
 ## Credits
 

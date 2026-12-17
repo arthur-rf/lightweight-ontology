@@ -1,4 +1,4 @@
-[← Scenarios index](README.md) · [Loan](../loan.md)
+[← Subject map](../README.md) · [Loan](../loan.md)
 
 # Loan scenarios
 
@@ -16,8 +16,10 @@
 | loan:A2, loan:R2 | an `active` loan not renewed, with due date 15 March | its member renews it on 16 March | refused; the loan stays overdue |
 | loan:A2 | an `active` loan already renewed, not overdue | its member renews it | refused; the due date does not change |
 | loan:A2 | an `active` loan not renewed, not overdue | another member renews it | refused; the due date does not change |
+| loan:A2 | a `returned` loan not renewed | its member renews it | refused; the loan stays `returned` |
 | loan:A3, copy:lifecycle | an overdue loan | someone other than its member brings the copy back | the loan is `returned` and the copy is `available` |
 | loan:A3 | a `returned` loan whose copy is now `borrowed` under a newer loan | the older loan is returned again | refused; the copy stays `borrowed` and the newer loan stays `active` |
 | loan:A4, copy:lifecycle | an overdue loan | its member reports it as lost | the loan and the copy are `lost` |
 | loan:A4 | an `active` loan | another member reports it as lost | refused; the loan stays `active` |
+| loan:A4, loan:lifecycle | a `returned` loan | its member reports it as lost | refused; the loan stays `returned` |
 | loan:A3, loan:lifecycle | a `lost` loan | its member brings the copy back | refused; the loan and the copy stay `lost` |

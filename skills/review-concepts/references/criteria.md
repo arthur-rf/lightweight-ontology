@@ -25,11 +25,11 @@ Try to remove each item. If every question in the map still has the same answer,
   needs it. Make it a property or status, or drop it.
 - **Rule or action:** repeats another one, states the obvious, or describes how the code
   works instead of what is true.
-- **Detail:** precision that changes no decision in this subject, such as naming the
-  calendar system.
+- **Detail:** precision that changes no decision in this subject.
 - **Sentence:** a shorter one says the same thing.
 - **Question in the map:** nobody needs the answer. Cutting it cuts what only it needed.
-- **Scenario:** same rule and same outcome as another row.
+- **Scenario:** same condition, rule, and outcome as another row. Two reasons for the same
+  refusal are two conditions.
 
 Fail **Thin** only for a clear cut. If you hesitate, or if the cut would leave a case with
 serious consequences undecided, such as a failure halfway, keep the item and list it as
@@ -41,7 +41,8 @@ serious consequences undecided, such as a failure halfway, keep the item and lis
 - A gap outside the map's questions is not a failure. List at most three, only those with
   serious consequences, as questions for the user. Never as text to add.
 - An item under `Open questions`, or a scenario ending in `open`, is not a failure, unless
-  another section already decides it.
+  another section already decides it. An `Assumed:` entry is fine: it marks a rule that the
+  user still has to confirm.
 - Report only what could lead a reader to a wrong answer, or what can be cut. No matters of
   taste.
 
